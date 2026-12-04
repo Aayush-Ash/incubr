@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kashy</title>
+    <meta
+      name="description"
+      content="A point cloud portrait built from 66,000 dots. Move the light."
+    />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <style>
+      @font-face {
+        font-family: "Geist";
+        src: url("https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2")
+          format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Instrument Serif";
+        src: url("https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2")
+          format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --color-night: #0e0e0c;
+        --color-paper: #f6f5f0;
+        --color-dots: #d6cfc2;
+        --color-tech: #fc4d18;
+        --color-muted: #7c776e;
+        --color-surface: #fff;
+        --color-ink: #111;
+        --color-line: #1111111a;
+        --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+        --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--color-night);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .page {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background: var(--color-night);
+        color: var(--color-paper);
+        cursor: crosshair;
+        touch-action: none;
+      }
+
+      .page[data-phase="ready"] {
+        cursor: none;
+      }
+
+      .page::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -0.6'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        filter: invert(1);
+        opacity: 0.05;
+        z-index: 6;
+      }
+
+      .stage {
+        position: absolute;
+        inset: 0;
+      }
+
+      .stage canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Loader */
+      .loader {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        z-index: 4;
+        transition: opacity 0.5s ease 0.15s;
+      }
+
+      .page[data-phase="ready"] .loader {
+        opacity: 0;
+      }
+
+      .loader-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 220px;
+        height: 220px;
+        transform: translate(-50%, -50%);
+        overflow: visible;
+      }
+
+      .loader-ring circle {
+        fill: color-mix(in srgb, var(--color-paper) 18%, transparent);
+        transition:
+          fill 0.25s ease,
+          r 0.25s ease;
+      }
+
+      .loader-ring circle[data-on] {
+        fill: var(--color-paper);
+        r: 2.2px;
+      }
+
+      .loader-counter {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -60%);
+        font-family: var(--font-mono);
+        font-size: 34px;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+        color: var(--color-paper);
+        white-space: nowrap;
+      }
+
+      .loader-counter.is-error {
+        font-size: 16px;
+        letter-spacing: 0.04em;
+      }
+
+      .loader-label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, 26px);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--color-paper);
+        opacity: 0.5;
+        white-space: nowrap;
+      }
+
+      /* Editorial Typography */
+      .logo,
+      .name,
+      .tagline,
+      .hint {
+        position: absolute;
+        margin: 0;
+        opacity: 0;
+        z-index: 5;
+        transition:
+          opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          translate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .logo {
+        font-family: var(--font-serif);
+        font-size: 26px;
+        font-weight: 400;
+        color: inherit;
+        text-decoration: none;
+        top: 20px;
+        left: clamp(20px, 4vw, 64px);
+        cursor: pointer;
+      }
+
+      .page[data-phase="ready"] .logo {
+        opacity: 0.9;
+      }
+
+      .logo:hover,
+      .logo:focus-visible {
+        opacity: 1 !important;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        outline: none;
+      }
+
+      .name,
+      .tagline {
+        font-family: var(--font-sans);
+        font-weight: 400;
+        font-size: clamp(17px, 1.6vw, 24px);
+        letter-spacing: -0.01em;
+        top: 50%;
+        pointer-events: none;
+      }
+
+      .name {
+        left: clamp(20px, 4vw, 64px);
+        translate: 0 calc(10px - 50%);
+      }
+
+      .tagline {
+        right: clamp(20px, 4vw, 64px);
+        color: var(--color-muted);
+        translate: 0 calc(10px - 50%);
+        transition-delay: 0.12s;
+      }
+
+      .page[data-phase="ready"] .name {
+        opacity: 1;
+        translate: 0 -50%;
+      }
+
+      .page[data-phase="ready"] .tagline {
+        opacity: 1;
+        translate: 0 -50%;
+      }
+
+      .hint {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+        bottom: 22px;
+        left: 50%;
+        translate: -50% 10px;
+        transition-delay: 0.5s;
+        pointer-events: none;
+      }
+
+      .page[data-phase="ready"] .hint {
+        opacity: 0.45;
+        translate: -50% 0;
+      }
+
+      /* Pill */
+      @keyframes pillRise {
+        0% {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .pill {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 7;
+        background: var(--color-surface);
+        color: var(--color-ink);
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        padding: 8px 12px;
+        border-radius: 6px;
+        text-decoration: none;
+        box-shadow:
+          0 0 0 1px var(--color-line),
+          0 10px 24px -12px #0006;
+        cursor: pointer;
+        animation: pillRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 4s both;
+        transition:
+          transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.2s ease;
+      }
+
+      .pill:hover,
+      .pill:focus-visible {
+        transform: translateY(-2px);
+        box-shadow:
+          0 0 0 1px var(--color-line),
+          0 14px 28px -10px #0009;
+        outline: none;
+      }
+
+      /* Technical breakdown sheet (shown when pill is clicked) */
+      .tech-sheet {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        display: none;
+        place-items: center;
+        padding: 20px;
+        background: rgba(14, 14, 12, 0.72);
+        backdrop-filter: blur(8px);
+        cursor: default;
+      }
+
+      .tech-sheet[data-open="true"] {
+        display: grid;
+      }
+
+      .tech-card {
+        width: 100%;
+        max-width: 480px;
+        border-radius: 12px;
+        border: 1px solid rgba(246, 245, 240, 0.12);
+        background: #141411;
+        color: var(--color-paper);
+        padding: 28px;
+        box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.85);
+      }
+
+      .tech-eyebrow {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--color-tech);
+      }
+
+      .tech-title {
+        margin: 10px 0 0;
+        font-family: var(--font-serif);
+        font-size: 30px;
+        font-weight: 400;
+        line-height: 1.1;
+      }
+
+      .tech-copy {
+        margin: 12px 0 0;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: #9e9a92;
+      }
+
+      .tech-grid {
+        margin: 20px 0 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .tech-stat {
+        border: 1px solid rgba(246, 245, 240, 0.08);
+        border-radius: 8px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .tech-stat strong {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--color-paper);
+      }
+
+      .tech-stat span {
+        display: block;
+        margin-top: 3px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-muted);
+      }
+
+      .tech-actions {
+        margin-top: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .tech-close,
+      .tech-link {
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        letter-spacing: 0.04em;
+        border-radius: 6px;
+        padding: 8px 12px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .tech-close {
+        border: 1px solid rgba(246, 245, 240, 0.16);
+        background: transparent;
+        color: var(--color-paper);
+      }
+
+      .tech-link {
+        border: none;
+        background: var(--color-tech);
+        color: #fff;
+      }
+
+      /* Mobile rules */
+      @media (max-width: 700px) {
+        .name,
+        .tagline {
+          font-size: 16px;
+          top: 72px;
+          translate: 0 10px;
+        }
+
+        .page[data-phase="ready"] .name,
+        .page[data-phase="ready"] .tagline {
+          translate: 0 0;
+        }
+
+        .hint {
+          bottom: 60px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .pill {
+          padding: 6px 9px;
+          font-size: 11px;
+          bottom: 12px;
+          left: auto;
+          right: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .loader,
+        .loader-ring circle,
+        .logo,
+        .name,
+        .tagline,
+        .hint {
+          transition: none !important;
+        }
+
+        .pill {
+          animation: none !important;
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page" data-phase="loading">
+      <div class="stage" aria-hidden="true"></div>
+
+      <div
+        class="loader"
+        role="progressbar"
+        aria-label="Loading the dots"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <svg class="loader-ring" viewBox="-110 -110 220 220"></svg>
+        <span class="loader-counter">000</span>
+        <span class="loader-label">66,000 dots</span>
+      </div>
+
+      <a class="logo" href="./">Kashy.</a>
+      <h1 class="name">Kashy</h1>
+      <p class="tagline">Building quiet systems with AI</p>
+      <p class="hint">Move the light</p>
+
+      <a class="pill" href="#how-this-was-made">How this page was made &rarr;</a>
+    </main>
+
+    <div
+      class="tech-sheet"
+      id="tech-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tech-title"
+      data-open="false"
+    >
+      <div class="tech-card">
+        <p class="tech-eyebrow">WEBGL POINT CLOUD BREAKDOWN</p>
+        <h2 class="tech-title" id="tech-title">66,000 Dots in Real Time</h2>
+        <p class="tech-copy">
+          Your portrait is reconstructed into a 3D volumetric point cloud with
+          surface normals, ridge-and-crevice depth values, and part segmentation
+          for wavy hair, smooth skin, open shirt collar, and blazer lapels.
+        </p>
+        <div class="tech-grid">
+          <div class="tech-stat">
+            <strong>66,000</strong>
+            <span>Sculpted bust dots</span>
+          </div>
+          <div class="tech-stat">
+            <strong>1.45 MB</strong>
+            <span>Streamed float16 data</span>
+          </div>
+          <div class="tech-stat">
+            <strong>Three.js 0.170</strong>
+            <span>Custom GLSL shaders</span>
+          </div>
+          <div class="tech-stat">
+            <strong>900</strong>
+            <span>Ambient drifting dust</span>
+          </div>
+        </div>
+        <div class="tech-actions">
+          <a class="tech-link" href="./">Visit incubr .build &rarr;</a>
+          <button type="button" class="tech-close" id="tech-close">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module">
+      import * as THREE from "three";
+
+      // Editable identity configuration
+      const CONFIG = {
+        dataUrl: "./kashy-bust.bin",
+        fallbackBytes: 1452016,
+        dotCount: 66000,
+        dustCount: 900,
+        colors: {
+          night: 0x0e0e0c,
+          paper: 0xf6f5f0,
+          dots: 0xd6cfc2,
+          accent: 0xfc4d18,
+        },
+      };
+
+      const pageEl = document.querySelector(".page");
+      const stageEl = document.querySelector(".stage");
+      const loaderEl = document.querySelector(".loader");
+      const ringSvg = document.querySelector(".loader-ring");
+      const counterEl = document.querySelector(".loader-counter");
+      const labelEl = document.querySelector(".loader-label");
+      const pillEl = document.querySelector(".pill");
+      const techSheetEl = document.getElementById("tech-sheet");
+      const techCloseEl = document.getElementById("tech-close");
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      // Build 96 SVG circles clockwise starting at 12 o'clock
+      const RING_DOTS = 96;
+      const RING_RADIUS_PX = 92;
+      const ringCircles = [];
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      for (let i = 0; i < RING_DOTS; i++) {
+        const angle = (i / RING_DOTS) * Math.PI * 2 - Math.PI / 2;
+        const cx = (RING_RADIUS_PX * Math.cos(angle)).toFixed(2);
+        const cy = (RING_RADIUS_PX * Math.sin(angle)).toFixed(2);
+        const circle = document.createElementNS(svgNS, "circle");
+        circle.setAttribute("cx", cx);
+        circle.setAttribute("cy", cy);
+        circle.setAttribute("r", "1.6");
+        ringSvg.appendChild(circle);
+        ringCircles.push(circle);
+      }
+
+      function setProgress(p) {
+        const clamped = Math.max(0, Math.min(1, p));
+        const pct = Math.round(clamped * 100);
+        counterEl.textContent = String(pct).padStart(3, "0");
+        loaderEl.setAttribute("aria-valuenow", String(pct));
+        for (let i = 0; i < RING_DOTS; i++) {
+          if (i / RING_DOTS < clamped) {
+            ringCircles[i].setAttribute("data-on", "");
+          } else {
+            ringCircles[i].removeAttribute("data-on");
+          }
+        }
+      }
+
+      // Technical sheet interactions
+      pillEl.addEventListener("click", (e) => {
+        e.preventDefault();
+        techSheetEl.setAttribute("data-open", "true");
+      });
+      techCloseEl.addEventListener("click", () => {
+        techSheetEl.setAttribute("data-open", "false");
+      });
+      techSheetEl.addEventListener("click", (e) => {
+        if (e.target === techSheetEl) {
+          techSheetEl.setAttribute("data-open", "false");
+        }
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          techSheetEl.setAttribute("data-open", "false");
+        }
+      });
+
+      // IEEE 754 float16 -> float32 decoder
+      function float16ToFloat32(h) {
+        const s = (h & 0x8000) >> 15;
+        const e = (h & 0x7c00) >> 10;
+        const f = h & 0x03ff;
+        if (e === 0) {
+          return (s ? -1 : 1) * Math.pow(2, -14) * (f / 1024);
+        }
+        if (e === 0x1f) {
+          return f ? NaN : (s ? -1 : 1) * Infinity;
+        }
+        return (s ? -1 : 1) * Math.pow(2, e - 15) * (1 + f / 1024);
+      }
+
+      async function streamPortraitBinary(url) {
+        const res = await fetch(url);
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+
+        const headerLen = res.headers.get("Content-Length");
+        const total = headerLen ? parseInt(headerLen, 10) : 0;
+
+        if (!res.body) {
+          const buf = await res.arrayBuffer();
+          setProgress(1);
+          return buf;
+        }
+
+        const reader = res.body.getReader();
+        const chunks = [];
+        let received = 0;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.byteLength;
+          const progress = total
+            ? received / total
+            : Math.min(0.95, received / CONFIG.fallbackBytes);
+          setProgress(progress);
+        }
+
+        const combined = new Uint8Array(received);
+        let offset = 0;
+        for (const chunk of chunks) {
+          combined.set(chunk, offset);
+          offset += chunk.byteLength;
+        }
+        return combined.buffer;
+      }
+
+      function parsePortraitBuffer(buffer) {
+        const view = new DataView(buffer);
+        const magic = String.fromCharCode(
+          view.getUint8(0),
+          view.getUint8(1),
+          view.getUint8(2),
+          view.getUint8(3)
+        );
+        if (magic !== "DOT1") {
+          throw new Error("Invalid point cloud header");
+        }
+
+        const count = view.getUint32(4, true);
+        const glintMinX = view.getFloat32(8, true);
+        const glintMaxX = view.getFloat32(12, true);
+
+        const packed = new Uint16Array(buffer, 16, count * 11);
+        const positions = new Float32Array(count * 3);
+        const normals = new Float32Array(count * 3);
+        const aRand = new Float32Array(count);
+        const aShade = new Float32Array(count * 2);
+        const aPart = new Float32Array(count);
+        const aTone = new Float32Array(count);
+
+        for (let i = 0; i < count; i++) {
+          const base = i * 11;
+          const i3 = i * 3;
+          const i2 = i * 2;
+
+          positions[i3] = float16ToFloat32(packed[base]);
+          positions[i3 + 1] = float16ToFloat32(packed[base + 1]);
+          positions[i3 + 2] = float16ToFloat32(packed[base + 2]);
+
+          normals[i3] = float16ToFloat32(packed[base + 3]);
+          normals[i3 + 1] = float16ToFloat32(packed[base + 4]);
+          normals[i3 + 2] = float16ToFloat32(packed[base + 5]);
+
+          aRand[i] = float16ToFloat32(packed[base + 6]);
+          aShade[i2] = float16ToFloat32(packed[base + 7]);
+          aShade[i2 + 1] = float16ToFloat32(packed[base + 8]);
+          aPart[i] = float16ToFloat32(packed[base + 9]);
+          aTone[i] = float16ToFloat32(packed[base + 10]);
+        }
+
+        return {
+          count,
+          glintMinX,
+          glintMaxX,
+          positions,
+          normals,
+          aRand,
+          aShade,
+          aPart,
+          aTone,
+        };
+      }
+
+      function initWebGL(data) {
+        const renderer = new THREE.WebGLRenderer({
+          antialias: false,
+          powerPreference: "high-performance",
+        });
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        renderer.setPixelRatio(dpr);
+        renderer.setClearColor(CONFIG.colors.night, 1);
+        stageEl.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        const target = new THREE.Vector3(0, -0.15, 0);
+        const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+
+        const ringCenter = new THREE.Vector3(0, -0.15, 0);
+        let ringWorldRadius = 1.0;
+
+        // 1. Bust geometry & shader
+        const bustGeo = new THREE.BufferGeometry();
+        bustGeo.setAttribute(
+          "position",
+          new THREE.BufferAttribute(data.positions, 3)
+        );
+        bustGeo.setAttribute(
+          "normal",
+          new THREE.BufferAttribute(data.normals, 3)
+        );
+        bustGeo.setAttribute("aRand", new THREE.BufferAttribute(data.aRand, 1));
+        bustGeo.setAttribute(
+          "aShade",
+          new THREE.BufferAttribute(data.aShade, 2)
+        );
+        bustGeo.setAttribute("aPart", new THREE.BufferAttribute(data.aPart, 1));
+        bustGeo.setAttribute("aTone", new THREE.BufferAttribute(data.aTone, 1));
+
+        const bustUniforms = {
+          uTime: { value: 0 },
+          uAssemble: { value: reducedMotion ? 1 : 0 },
+          uSize: { value: 26 * dpr },
+          uGlint: { value: -9 },
+          uShine: { value: 99 },
+          uHead: { value: new THREE.Vector2(0, 0) },
+          uLight: { value: new THREE.Vector3(-1.4, 1.2, 1.6) },
+          uRingCenter: { value: ringCenter },
+          uRingRadius: { value: ringWorldRadius },
+          uInk: { value: new THREE.Color(CONFIG.colors.dots) },
+          uAccent: { value: new THREE.Color(CONFIG.colors.accent) },
+          uCream: { value: new THREE.Color(CONFIG.colors.paper) },
+        };
+
+        const bustMat = new THREE.ShaderMaterial({
+          uniforms: bustUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexShader: /* glsl */ `
+            attribute float aRand;
+            attribute vec2 aShade;
+            attribute float aPart;
+            attribute float aTone;
+
+            uniform float uTime;
+            uniform float uAssemble;
+            uniform float uSize;
+            uniform float uGlint;
+            uniform float uShine;
+            uniform vec2 uHead;
+            uniform vec3 uLight;
+            uniform vec3 uRingCenter;
+            uniform float uRingRadius;
+
+            varying float vBright;
+            varying float vAlpha;
+            varying float vShine;
+            varying float vGlint;
+            varying float vPart;
+
+            mat3 rotY(float a) {
+              float c = cos(a), s = sin(a);
+              return mat3(c, 0.0, s, 0.0, 1.0, 0.0, -s, 0.0, c);
+            }
+
+            mat3 rotX(float a) {
+              float c = cos(a), s = sin(a);
+              return mat3(1.0, 0.0, 0.0, 0.0, c, -s, 0.0, s, c);
+            }
+
+            void main() {
+              vec3 homePos = position;
+              vec3 homeNorm = normalize(normal);
+
+              // 1. Head turn around pivot (0, -1, 0)
+              float headFactor = smoothstep(-1.3, -0.6, homePos.y);
+              float ry = uHead.x * (0.25 + 0.75 * headFactor);
+              float rx = uHead.y * headFactor;
+              mat3 turn = rotY(ry) * rotX(rx);
+
+              vec3 pivot = vec3(0.0, -1.0, 0.0);
+              vec3 turnedHome = turn * (homePos - pivot) + pivot;
+              vec3 turnedNorm = normalize(turn * homeNorm);
+
+              // 2. Subtle breathing along normal
+              vec3 breathed = turnedHome + turnedNorm * (sin(uTime * 1.4 + aRand * 60.0) * 0.006);
+
+              // 3. Entrance from ring
+              float r2 = fract(sin(aRand * 91.7) * 43758.5453);
+              float t = clamp((uAssemble - aRand * 0.45) / 0.55, 0.0, 1.0);
+              float e = t < 0.5
+                ? 4.0 * t * t * t
+                : 1.0 - pow(-2.0 * t + 2.0, 3.0) * 0.5;
+
+              // Clockwise from 12 o'clock matching SVG ring
+              float ang = 1.57079632679 - aRand * 6.28318530718;
+              float ringR = uRingRadius * (1.0 + (r2 - 0.5) * 0.06);
+              vec3 startPos = uRingCenter + vec3(cos(ang) * ringR, sin(ang) * ringR, 0.0);
+
+              vec3 arcOffset = vec3(
+                sin(aRand * 40.0 + uTime * 0.3),
+                cos(aRand * 31.0),
+                0.9 + r2 * 1.4
+              ) * (sin(e * 3.14159265) * 0.45);
+
+              vec3 worldPos = mix(startPos, breathed, e) + arcOffset;
+
+              // 4. Light terms
+              vec3 toLight = uLight - worldPos;
+              float dist2 = dot(toLight, toLight);
+              vec3 lightDir = normalize(toLight);
+              float lit = max(dot(turnedNorm, lightDir), 0.0) / (1.0 + dist2 * 0.32);
+
+              vec3 keyDir = normalize(vec3(-0.5, 0.6, 0.7));
+              float key = max(dot(turnedNorm, keyDir), 0.0);
+
+              vec3 viewNorm = normalize((viewMatrix * vec4(turnedNorm, 0.0)).xyz);
+              float facing = viewNorm.z;
+              float rim = pow(1.0 - abs(facing), 3.0);
+
+              // 5. Brightness + portrait tonal likeness
+              float b = 0.28 + key * 0.24 + lit * 1.5 + rim * 0.16;
+              b *= mix(0.55, 1.0, smoothstep(-0.3, 0.25, facing));
+              b *= mix(0.62, 1.18, aTone);
+
+              // 6. Depth (ridge & thin)
+              float ridge = aShade.x;
+              float thin = aShade.y;
+              b *= (ridge > 0.0) ? (1.0 + ridge * 0.7) : (1.0 + ridge * 0.5);
+              b += thin * (0.24 + key * 0.28);
+
+              // 7. Part contrast & dot individuality
+              if (abs(aPart - 2.0) < 0.2) {
+                b *= 0.92;
+              } else if (abs(aPart - 3.0) < 0.2) {
+                b *= 0.96;
+              }
+              b *= (0.7 + r2 * 0.5);
+
+              // 8. Glint across hair crown and collar/lapels
+              float glint = 0.0;
+              if (aPart >= 1.8) {
+                glint = smoothstep(0.14, 0.0, abs(homePos.x - uGlint));
+                b += glint * 1.15;
+              }
+
+              // 9. Diagonal shine sweep
+              float band = turnedHome.y - turnedHome.x * 0.5 - uShine;
+              float shine = exp(-(band * band) * 4.0);
+              b += shine * 1.3;
+
+              vec4 mvPosition = modelViewMatrix * vec4(worldPos, 1.0);
+              float depth = max(0.2, -mvPosition.z);
+
+              vBright = b;
+              vAlpha = mix(0.75, 1.0, e);
+              vShine = shine;
+              vGlint = glint;
+              vPart = aPart;
+
+              gl_PointSize = uSize * (0.45 + r2 * r2 * 1.3) * (1.0 + shine * 0.6) / depth;
+              gl_Position = projectionMatrix * mvPosition;
+            }
+          `,
+          fragmentShader: /* glsl */ `
+            uniform vec3 uInk;
+            uniform vec3 uAccent;
+            uniform vec3 uCream;
+
+            varying float vBright;
+            varying float vAlpha;
+            varying float vShine;
+            varying float vGlint;
+            varying float vPart;
+
+            void main() {
+              vec2 uv = gl_PointCoord - 0.5;
+              float r2 = dot(uv, uv);
+              if (r2 > 0.25) discard;
+
+              float alpha = exp(-16.0 * r2) * vAlpha;
+              vec3 ink = uInk;
+              ink = mix(ink, uCream, clamp(vShine * 0.6, 0.0, 1.0));
+              if (abs(vPart - 3.0) < 0.2) {
+                ink = mix(ink, uCream, 0.22);
+              }
+              ink = mix(ink, uAccent, clamp(vGlint * 0.78, 0.0, 1.0));
+
+              gl_FragColor = vec4(ink * vBright * alpha, 1.0);
+            }
+          `,
+        });
+
+        const bustPoints = new THREE.Points(bustGeo, bustMat);
+        bustPoints.frustumCulled = false;
+        scene.add(bustPoints);
+
+        // 2. Cursor light sprite
+        const lightGeo = new THREE.BufferGeometry();
+        lightGeo.setAttribute(
+          "position",
+          new THREE.BufferAttribute(new Float32Array([0, 0, 0]), 3)
+        );
+        const lightUniforms = {
+          uPos: { value: bustUniforms.uLight.value },
+          uOn: { value: reducedMotion ? 1 : 0 },
+          uSize: { value: 240 * dpr },
+          uCream: { value: new THREE.Color(CONFIG.colors.paper) },
+        };
+        const lightMat = new THREE.ShaderMaterial({
+          uniforms: lightUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexShader: /* glsl */ `
+            uniform vec3 uPos;
+            uniform float uOn;
+            uniform float uSize;
+            void main() {
+              vec4 mv = modelViewMatrix * vec4(uPos, 1.0);
+              float depth = max(0.2, -mv.z);
+              gl_PointSize = uSize * uOn / depth;
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: /* glsl */ `
+            uniform vec3 uCream;
+            uniform float uOn;
+            void main() {
+              vec2 uv = gl_PointCoord - 0.5;
+              float r = length(uv) * 2.0;
+              if (r > 1.0) discard;
+              float core = smoothstep(0.14, 0.08, r);
+              float glow = exp(-4.0 * r) * 0.45 + exp(-12.0 * r) * 0.7;
+              vec3 col = mix(uCream, vec3(1.0), core) * (core + glow) * uOn;
+              gl_FragColor = vec4(col, 1.0);
+            }
+          `,
+        });
+        const lightPoint = new THREE.Points(lightGeo, lightMat);
+        lightPoint.frustumCulled = false;
+        scene.add(lightPoint);
+
+        // 3. Ambient drifting dust (900 points)
+        const dustPos = new Float32Array(CONFIG.dustCount * 3);
+        const dustRand = new Float32Array(CONFIG.dustCount);
+        for (let i = 0; i < CONFIG.dustCount; i++) {
+          dustPos[i * 3] = (Math.random() * 2 - 1) * 9;
+          dustPos[i * 3 + 1] = (Math.random() * 2 - 1) * 6;
+          dustPos[i * 3 + 2] = -6 + Math.random() * 8;
+          dustRand[i] = Math.random();
+        }
+        const dustGeo = new THREE.BufferGeometry();
+        dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
+        dustGeo.setAttribute("aRand", new THREE.BufferAttribute(dustRand, 1));
+
+        const dustUniforms = {
+          uTime: { value: 0 },
+          uOn: { value: reducedMotion ? 1 : 0 },
+          uSize: { value: 22 * dpr },
+          uInk: { value: new THREE.Color(CONFIG.colors.dots) },
+        };
+        const dustMat = new THREE.ShaderMaterial({
+          uniforms: dustUniforms,
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          vertexShader: /* glsl */ `
+            attribute float aRand;
+            uniform float uTime;
+            uniform float uOn;
+            uniform float uSize;
+            varying float vBright;
+            void main() {
+              vec3 p = position;
+              float speed = 0.03 + aRand * 0.05;
+              p.y = mod(p.y + 6.0 + uTime * speed, 12.0) - 6.0;
+              p.x += sin(uTime * 0.2 + aRand * 40.0) * 0.15;
+              vec4 mv = modelViewMatrix * vec4(p, 1.0);
+              float depth = max(0.2, -mv.z);
+              vBright = (0.1 + aRand * 0.18) * uOn;
+              gl_PointSize = uSize * (0.5 + aRand) / depth;
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: /* glsl */ `
+            uniform vec3 uInk;
+            varying float vBright;
+            void main() {
+              vec2 uv = gl_PointCoord - 0.5;
+              float r2 = dot(uv, uv);
+              if (r2 > 0.25) discard;
+              float alpha = exp(-16.0 * r2);
+              gl_FragColor = vec4(uInk * vBright * alpha, 1.0);
+            }
+          `,
+        });
+        const dustPoints = new THREE.Points(dustGeo, dustMat);
+        dustPoints.frustumCulled = false;
+        scene.add(dustPoints);
+
+        // Responsive resize & exact SVG ring alignment
+        function onResize() {
+          const w = window.innerWidth || 1;
+          const h = window.innerHeight || 1;
+          const aspect = w / h;
+          const tan15 = Math.tan((15 * Math.PI) / 180);
+          const dist = Math.max(2.35 / tan15, 1.7 / (tan15 * aspect));
+
+          camera.aspect = aspect;
+          camera.position.set(0, -0.15, dist);
+          camera.lookAt(target);
+          camera.updateProjectionMatrix();
+
+          renderer.setSize(w, h, false);
+
+          const pxWorld = (2 * dist * tan15) / h;
+          ringWorldRadius = RING_RADIUS_PX * pxWorld;
+          bustUniforms.uRingRadius.value = ringWorldRadius;
+        }
+        onResize();
+        window.addEventListener("resize", onResize);
+
+        // Pointer interaction (raycast to z = 2.6)
+        const pointerNDC = new THREE.Vector2(0, 0);
+        const raycaster = new THREE.Raycaster();
+        const lightPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -2.6);
+        const rayHit = new THREE.Vector3();
+
+        let hasPointer = false;
+        let lastPointerType = "mouse";
+        let lastTouchTime = 0;
+
+        const targetLight = new THREE.Vector3(-1.4, 1.2, 1.6);
+        const headCur = new THREE.Vector2(0, 0);
+        const headTarget = new THREE.Vector2(0, 0);
+
+        function updatePointer(e) {
+          const w = window.innerWidth || 1;
+          const h = window.innerHeight || 1;
+          pointerNDC.x = (e.clientX / w) * 2 - 1;
+          pointerNDC.y = -(e.clientY / h) * 2 + 1;
+          hasPointer = true;
+          lastPointerType = e.pointerType || "mouse";
+          if (lastPointerType === "touch") {
+            lastTouchTime = performance.now();
+          }
+        }
+
+        window.addEventListener("pointermove", updatePointer, { passive: true });
+        window.addEventListener("pointerdown", updatePointer, { passive: true });
+        window.addEventListener("pointerleave", () => {
+          hasPointer = false;
+        });
+
+        if (reducedMotion) {
+          pageEl.dataset.phase = "ready";
+        }
+
+        let startTime = null;
+        let lastFrame = null;
+        let readyTriggered = reducedMotion;
+
+        function tick(now) {
+          requestAnimationFrame(tick);
+          if (startTime === null) {
+            startTime = now;
+            lastFrame = now;
+          }
+
+          const dt = Math.min(0.05, (now - lastFrame) / 1000);
+          lastFrame = now;
+          const t = (now - startTime) / 1000;
+
+          if (!reducedMotion) {
+            bustUniforms.uTime.value = t;
+            dustUniforms.uTime.value = t;
+
+            const assemble = Math.min(1, t / 2.6);
+            bustUniforms.uAssemble.value = assemble;
+
+            if (!readyTriggered && assemble > 0.55) {
+              readyTriggered = true;
+              pageEl.dataset.phase = "ready";
+            }
+
+            // Light & dust fade-in
+            const lightGoal = Math.min(1, 1.6 * assemble);
+            lightUniforms.uOn.value +=
+              (lightGoal - lightUniforms.uOn.value) * (1 - Math.exp(-dt * 4));
+            dustUniforms.uOn.value +=
+              (1 - dustUniforms.uOn.value) * (1 - Math.exp(-dt * 0.8));
+
+            // One-time diagonal shine (2.34s -> 4.54s)
+            if (t >= 2.34 && t <= 4.54) {
+              const s = (t - 2.34) / 2.2;
+              bustUniforms.uShine.value = 2.8 - (1 - (1 - s) * (1 - s)) * 7.4;
+            } else {
+              bustUniforms.uShine.value = 99;
+            }
+
+            // Periodic ember glint (4.6s, then every 4.2s over 0.9s)
+            if (t >= 4.6) {
+              const cycle = (t - 4.6) % 4.2;
+              if (cycle <= 0.9) {
+                const g = cycle / 0.9;
+                const xStart = data.glintMinX - 0.15;
+                const xEnd = data.glintMaxX + 0.15;
+                bustUniforms.uGlint.value = xStart + (xEnd - xStart) * g;
+              } else {
+                bustUniforms.uGlint.value = -9;
+              }
+            }
+          }
+
+          // Pointer vs autonomous orbit
+          const touchStale =
+            lastPointerType === "touch" && now - lastTouchTime > 1500;
+          const activePointer = hasPointer && !touchStale;
+
+          if (activePointer) {
+            raycaster.setFromCamera(pointerNDC, camera);
+            if (raycaster.ray.intersectPlane(lightPlane, rayHit)) {
+              targetLight.copy(rayHit);
+            }
+            headTarget.set(0.5 * pointerNDC.x, 0.18 * pointerNDC.y);
+
+            if (reducedMotion) {
+              bustUniforms.uLight.value.copy(targetLight);
+            } else {
+              bustUniforms.uLight.value.lerp(
+                targetLight,
+                1 - Math.exp(-dt * 5)
+              );
+              headCur.lerp(headTarget, 1 - Math.exp(-dt * 3));
+            }
+          } else if (!reducedMotion) {
+            targetLight.set(
+              1.9 * Math.sin(0.45 * t),
+              0.5 + 0.8 * Math.cos(0.33 * t),
+              2.6
+            );
+            headTarget.set(
+              0.35 * Math.sin(0.45 * t),
+              0.12 * Math.cos(0.33 * t)
+            );
+            bustUniforms.uLight.value.lerp(
+              targetLight,
+              1 - Math.exp(-dt * 1.5)
+            );
+            headCur.lerp(headTarget, 1 - Math.exp(-dt * 1.5));
+          }
+
+          if (!reducedMotion) {
+            bustUniforms.uHead.value.set(headCur.x, -headCur.y);
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      async function boot() {
+        try {
+          const buffer = await streamPortraitBinary(CONFIG.dataUrl);
+          const data = parsePortraitBuffer(buffer);
+          setProgress(1);
+
+          if (!reducedMotion) {
+            await new Promise((r) => setTimeout(r, 380));
+          }
+          initWebGL(data);
+        } catch (err) {
+          console.error(err);
+          counterEl.textContent = "Could not load";
+          counterEl.classList.add("is-error");
+          labelEl.textContent = "Refresh to try again";
+        }
+      }
+
+      boot();
+    </script>
+  </body>
+</html>

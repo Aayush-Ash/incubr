@@ -1,0 +1,100 @@
+import { useState } from 'react';
+import { PROCESS_STEPS } from '../data/studioData';
+import { Reveal } from './Reveal';
+
+export function Process() {
+  const [activeStep, setActiveStep] = useState(1);
+
+  return (
+    <section
+      id="process"
+      className="relative z-10 bg-transparent text-[#f6f5f0] py-20 sm:py-28 scroll-mt-16"
+    >
+      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+        <Reveal>
+          <p className="eyebrow text-[#8a867e] mb-6">PROCESS</p>
+
+          <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.04] text-[36px] sm:text-[48px] lg:text-[54px] text-[#f6f5f0] max-w-[660px]">
+            From application to
+            <br />
+            always improving.
+          </h2>
+        </Reveal>
+
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
+          {PROCESS_STEPS.map((item, idx) => {
+            const isActive = item.index === activeStep;
+            const isPassed = item.index < activeStep;
+            const isLast = idx === PROCESS_STEPS.length - 1;
+
+            return (
+              <Reveal key={item.step} delay={idx * 70}>
+                <div
+                  onMouseEnter={() => setActiveStep(item.index)}
+                  onClick={() => setActiveStep(item.index)}
+                  className={`group h-full cursor-pointer rounded-xl border p-5 backdrop-blur-[4px] transition-all duration-250 ${
+                    isActive
+                      ? 'border-[#fc4d18]/45 bg-[#191412]/46'
+                      : 'border-white/[0.09] bg-[#141311]/30 hover:border-white/[0.2] hover:bg-[#161513]/42'
+                  }`}
+                >
+                  {/* Horizontal timeline track */}
+                  <div className="flex items-center mb-6">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setActiveStep(item.index);
+                      }}
+                      aria-label={`Select ${item.step}: ${item.title}`}
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center text-[10.5px] font-mono font-medium transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? 'rounded-full bg-[#fc4d18] text-white scale-110 shadow-[0_0_0_5px_rgba(252,77,24,0.18)]'
+                          : isPassed
+                            ? 'rounded-full bg-[#fc4d18]/25 text-[#fc4d18] border border-[#fc4d18]/50'
+                            : 'rounded-md border border-white/[0.16] bg-white/[0.05] text-[#9e9a92] group-hover:border-[#fc4d18]/50 group-hover:text-white'
+                      }`}
+                    >
+                      {isActive ? (
+                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                      ) : (
+                        item.index
+                      )}
+                    </button>
+
+                    {!isLast && (
+                      <div className="hidden lg:block ml-2 h-px flex-1 overflow-hidden bg-white/[0.12]">
+                        <div
+                          className="h-full bg-[#fc4d18] transition-all duration-400 ease-out"
+                          style={{
+                            width: isPassed ? '100%' : isActive ? '25%' : '0%',
+                          }}
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <span
+                    className={`font-mono text-[10.5px] tracking-[0.14em] uppercase transition-colors duration-200 ${
+                      isActive ? 'text-[#fc4d18]' : 'text-[#8a867e]'
+                    }`}
+                  >
+                    {item.step}
+                  </span>
+
+                  <h3 className="mt-2 font-display text-[17px] font-bold tracking-[-0.01em] text-[#f6f5f0] transition-transform duration-200 group-hover:translate-x-0.5">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-2.5 text-[13px] leading-[1.55] text-[#a7a298] transition-colors duration-200 group-hover:text-[#d4d0c8]">
+                    {item.description}
+                  </p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
