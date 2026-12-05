@@ -1,10 +1,21 @@
 import { useState, type MouseEvent } from 'react';
-import { ArrowUpRight } from 'lucide-react';
-import { JOURNEY_STAGES } from '../data/studioData';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { JOURNEY_STAGES, type SprintTrack } from '../data/studioData';
 import { Reveal } from './Reveal';
 import { SprintBadgeSticker } from './StudioStickers';
 
-export function WhatWeDo() {
+interface WhatWeDoProps {
+  onSelectSprint: (sprint: SprintTrack) => void;
+}
+
+const STAGE_SPRINT_MAP: Record<string, SprintTrack> = {
+  Design: 'Launch Sprint',
+  Build: 'Launch Sprint',
+  Grow: 'Scale Sprint',
+  Enable: 'Scale Sprint',
+};
+
+export function WhatWeDo({ onSelectSprint }: WhatWeDoProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [spotlight, setSpotlight] = useState<{ x: number; y: number } | null>(
     null
@@ -21,23 +32,23 @@ export function WhatWeDo() {
   return (
     <section
       id="what-we-do"
-      className="relative z-10 py-10 sm:py-14 px-4 sm:px-8 scroll-mt-20"
+      className="relative z-10 bg-[#11100e]/92 backdrop-blur-md text-[#f6f5f0] py-20 sm:py-28 scroll-mt-16"
     >
-      <div className="mx-auto max-w-[1220px] rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/90 backdrop-blur-md p-6 sm:p-10 lg:p-12 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
+      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <p className="eyebrow text-[#6a645a]">WHAT WE DO</p>
+            <p className="eyebrow text-[#a7a298]">WHAT WE DO</p>
             <SprintBadgeSticker className="hidden sm:inline-flex" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <h2 className="lg:col-span-6 font-display font-bold tracking-[-0.03em] leading-[1.05] text-[36px] sm:text-[48px] lg:text-[54px] text-[#11100e]">
+            <h2 className="lg:col-span-6 font-display font-bold tracking-[-0.03em] leading-[1.05] text-[36px] sm:text-[48px] lg:text-[54px] text-[#f6f5f0]">
               One studio. The
               <br />
               whole journey.
             </h2>
 
-            <p className="lg:col-span-5 lg:col-start-8 text-[14.5px] sm:text-[15px] leading-[1.6] text-[#4e4a42]">
+            <p className="lg:col-span-5 lg:col-start-8 text-[14.5px] sm:text-[15px] leading-[1.6] text-[#c4bfb5]">
               Most companies stitch together a designer, a developer, an agency
               and a freelancer, and the handoffs eat the results. We run it end
               to end, in four connected stages.
@@ -46,7 +57,7 @@ export function WhatWeDo() {
         </Reveal>
 
         {/* 4-stage track line */}
-        <div className="hidden lg:grid grid-cols-4 gap-4 mt-12 mb-4 items-center">
+        <div className="hidden lg:grid grid-cols-4 gap-4 mt-14 mb-4 items-center">
           {JOURNEY_STAGES.map((stage, idx) => {
             const isActive = idx === activeIndex;
             const isPassed = idx < activeIndex;
@@ -62,14 +73,14 @@ export function WhatWeDo() {
                   <span
                     className={`block h-[6px] rounded-full transition-all duration-300 ease-out ${
                       isActive
-                        ? 'w-6 bg-[#fc4d18] shadow-[0_0_10px_rgba(252,77,24,0.55)]'
+                        ? 'w-6 bg-[#fc4d18] shadow-[0_0_10px_rgba(252,77,24,0.75)]'
                         : isPassed
                           ? 'w-2.5 bg-[#fc4d18]/75'
-                          : 'w-2 bg-[#11100e]/25 hover:bg-[#11100e]/50'
+                          : 'w-2 bg-[#4a4741] hover:bg-[#9e9a92]'
                     }`}
                   />
                 </button>
-                <div className="relative ml-2 h-px flex-1 overflow-hidden bg-[#11100e]/12">
+                <div className="relative ml-2 h-px flex-1 overflow-hidden bg-white/[0.12]">
                   <div
                     className="h-full bg-[#fc4d18]/80 transition-all duration-500 ease-out"
                     style={{
@@ -91,10 +102,11 @@ export function WhatWeDo() {
           })}
         </div>
 
-        {/* 4 crisp cards inside warm beige panel */}
+        {/* 4 high-contrast stage cards */}
         <div className="mt-10 lg:mt-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {JOURNEY_STAGES.map((stage, idx) => {
             const isActive = idx === activeIndex;
+            const sprintTarget = STAGE_SPRINT_MAP[stage.title] ?? 'Custom';
             return (
               <Reveal key={stage.step} delay={idx * 80} className="flex">
                 <article
@@ -104,8 +116,8 @@ export function WhatWeDo() {
                   onClick={() => setActiveIndex(idx)}
                   className={`group relative flex w-full flex-col justify-between overflow-hidden rounded-xl border p-6 transition-all duration-300 ease-out cursor-default ${
                     isActive
-                      ? 'border-[#fc4d18]/50 bg-[#141311] text-[#f6f5f0] -translate-y-1 shadow-[0_20px_40px_-24px_rgba(17,16,14,0.55)]'
-                      : 'border-[#11100e]/12 bg-[#181613]/95 text-[#f6f5f0] hover:border-[#fc4d18]/30 hover:-translate-y-0.5'
+                      ? 'border-[#fc4d18]/55 bg-[#1b1715] -translate-y-1 shadow-[0_24px_48px_-24px_rgba(252,77,24,0.35)]'
+                      : 'border-white/[0.1] bg-[#161513] hover:border-white/[0.22] hover:-translate-y-0.5'
                   }`}
                 >
                   {isActive && spotlight && (
@@ -164,7 +176,7 @@ export function WhatWeDo() {
                       }`}
                     />
 
-                    <ul className="space-y-4">
+                    <ul className="space-y-3.5">
                       {stage.capabilities.map((cap) => (
                         <li
                           key={cap.title}
@@ -184,6 +196,18 @@ export function WhatWeDo() {
                       ))}
                     </ul>
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onSelectSprint(sprintTarget);
+                    }}
+                    className="relative z-10 mt-6 inline-flex w-full items-center justify-between rounded-lg border border-white/[0.12] bg-white/[0.04] px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#f6f5f0] transition-all duration-200 hover:border-[#fc4d18] hover:bg-[#fc4d18] hover:text-white cursor-pointer"
+                  >
+                    <span>Start with {stage.title}</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </button>
                 </article>
               </Reveal>
             );

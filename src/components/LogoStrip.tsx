@@ -94,16 +94,16 @@ export function LogoStrip() {
   return (
     <section
       aria-label="Platforms and stack we ship with"
-      className="relative z-10 py-6 sm:py-8 px-4 sm:px-8"
+      className="relative z-10 border-y border-[#11100e]/10 bg-[#e6dfd0]/96 backdrop-blur-md py-8 sm:py-9 text-[#11100e]"
     >
-      <div className="mx-auto max-w-[1220px] rounded-2xl border border-[#11100e]/10 bg-[#efe9dc]/90 backdrop-blur-md px-6 py-7 sm:px-9 text-[#11100e] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.65)]">
+      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="shrink-0">
               <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#6a645a]">
                 STACK &amp; PLATFORMS
               </p>
-              <p className="mt-1 text-[12.5px] text-[#4e4a42]">
+              <p className="mt-1 text-[12.5px] text-[#3d3a34]">
                 Shipped on modern tools your team owns.
               </p>
             </div>
@@ -112,7 +112,7 @@ export function LogoStrip() {
               {STACK_LOGOS.map((item) => (
                 <li
                   key={item.name}
-                  className="group flex items-center gap-2.5 rounded-lg border border-[#11100e]/10 bg-[#faf7f0]/80 px-3 py-2.5 text-[#3f3c35] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#fc4d18]/50 hover:bg-white hover:text-[#11100e]"
+                  className="group flex items-center gap-2.5 rounded-lg border border-[#11100e]/10 bg-[#faf7f0] px-3 py-2.5 text-[#3d3a34] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#fc4d18]/60 hover:bg-white hover:text-[#11100e]"
                 >
                   <span className="transition-colors duration-200 group-hover:text-[#fc4d18]">
                     {item.svg}

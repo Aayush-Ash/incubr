@@ -1109,10 +1109,10 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
               </button>
 
               <a
-                href="#what-we-do"
+                href="#work"
                 className="inline-flex items-center rounded-full border border-[#11100e]/15 bg-[#faf7f0]/80 px-6 py-3 text-[13.5px] font-medium text-[#11100e] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#11100e]/35 hover:bg-white cursor-pointer"
               >
-                See what we do
+                View selected work
               </a>
             </div>
 

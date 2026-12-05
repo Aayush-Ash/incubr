@@ -3,12 +3,15 @@ import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/Navbar';
 import { LogoStrip } from './components/LogoStrip';
 import { WhatWeDo } from './components/WhatWeDo';
+import { Portfolio } from './components/Portfolio';
+import { Testimonials } from './components/Testimonials';
 import { HowWeWork } from './components/HowWeWork';
 import { Sprints } from './components/Sprints';
 import { Process } from './components/Process';
 import { Faq } from './components/Faq';
 import { CtaFooter } from './components/CtaFooter';
 import { CookieConsent } from './components/CookieConsent';
+import { StickyLetsTalk } from './components/StickyLetsTalk';
 import type { SprintTrack } from './data/studioData';
 import {
   getConsent,
@@ -159,13 +162,14 @@ export function App() {
         onNavigate={navigate}
       />
 
-      {/* Persistent 3D Brain -> Neuron Network background on all routes */}
       <Suspense fallback={null}>
         {route === '/' ? (
           <main id="main-content">
             <StudioEngineStage onApply={() => openApplyModal('Not sure yet')} />
             <LogoStrip />
-            <WhatWeDo />
+            <WhatWeDo onSelectSprint={(sprint) => openApplyModal(sprint)} />
+            <Portfolio onSelectSprint={(sprint) => openApplyModal(sprint)} />
+            <Testimonials onApply={() => openApplyModal('Not sure yet')} />
             <HowWeWork />
             <Sprints onSelectSprint={(sprint) => openApplyModal(sprint)} />
             <Process />
@@ -193,6 +197,11 @@ export function App() {
         onApply={() => openApplyModal('Not sure yet')}
         onNavigate={navigate}
         onOpenCookieSettings={() => setShowConsentBanner(true)}
+      />
+
+      <StickyLetsTalk
+        onClick={() => openApplyModal('Not sure yet')}
+        hidden={modalOpen}
       />
 
       <Suspense fallback={null}>

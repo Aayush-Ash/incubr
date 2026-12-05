@@ -43,6 +43,31 @@ export interface ProcessStep {
   description: string;
 }
 
+export type ProjectCategory = 'All' | 'Commerce' | 'Product & SaaS' | 'Editorial';
+
+export interface PortfolioProject {
+  id: string;
+  title: string;
+  category: Exclude<ProjectCategory, 'All'>;
+  year: string;
+  tagline: string;
+  summary: string;
+  deliverables: string[];
+  stack: string[];
+  metric: string;
+  recommendedSprint: SprintTrack;
+  image: string;
+  imageAlt: string;
+}
+
+export interface TestimonialItem {
+  quote: string;
+  author: string;
+  role: string;
+  project: string;
+  outcome: string;
+}
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -50,9 +75,9 @@ export interface FaqItem {
 
 export const NAV_LINKS = [
   { label: 'What we do', href: '#what-we-do' },
+  { label: 'Work', href: '#work' },
   { label: 'How we work', href: '#how-we-work' },
   { label: 'Sprints', href: '#sprints' },
-  { label: 'Process', href: '#process' },
   { label: 'FAQ', href: '#faq' },
 ] as const;
 
@@ -292,5 +317,130 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'How quickly can we start?',
     answer:
       'We review every application within two business days and limit active engagements so each team gets senior focus. Discovery calls are usually scheduled the same week, with sprint kickoff the following Monday.',
+  },
+];
+
+export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'katyuri',
+    title: 'Katyuri',
+    category: 'Commerce',
+    year: '2026',
+    tagline: 'A Legacy, Reimagined — Luxury Heritage Flagship',
+    summary:
+      'Seven-chapter cinematic storytelling and high-jewelry commerce experience blending Kumaon heritage aesthetics with smooth chapter navigation and direct collection discovery.',
+    deliverables: [
+      'Editorial Art Direction',
+      'Chapter-Based Film Hero',
+      'Custom Luxury Storefront',
+    ],
+    stack: ['React', 'Tailwind CSS', 'Motion'],
+    metric: '7-Chapter Immersive Flagship',
+    recommendedSprint: 'Launch Sprint',
+    image: '/work/katyuri.webp',
+    imageAlt: 'Katyuri luxury heritage jewelry website featuring A Legacy Reimagined hero',
+  },
+  {
+    id: 'mora-mori',
+    title: 'Mora · Mori',
+    category: 'Commerce',
+    year: '2026',
+    tagline: 'Interactive Product Storytelling & Ritual Commerce',
+    summary:
+      'High-converting D2C wellness storefront for the Mugwort Hammer featuring interactive ingredient hotspots, 15-second ritual video triggers, and clear benefit callouts.',
+    deliverables: [
+      'Conversion UX/UI Design',
+      'Interactive Hotspot Diagrams',
+      'Shopify Storefront Build',
+    ],
+    stack: ['Shopify', 'Custom Liquid', 'Analytics'],
+    metric: 'Interactive Hotspot D2C Flow',
+    recommendedSprint: 'Scale Sprint',
+    image: '/work/mora-mori.webp',
+    imageAlt: 'Mora Mori Mugwort Hammer wellness product landing page with interactive callouts',
+  },
+  {
+    id: 'lovneet',
+    title: 'Nutrition by Lovneet',
+    category: 'Editorial',
+    year: '2026',
+    tagline: 'Clinical Care Platform & 3-Tap Intake Funnel',
+    summary:
+      'Warm editorial authority platform built around 10K+ client transformations, featuring an interactive 3-tap Care Finder and instant WhatsApp Care onboarding.',
+    deliverables: [
+      'Brand & Editorial Architecture',
+      '3-Tap Care Finder Funnel',
+      'WhatsApp & CRM Lead Routing',
+    ],
+    stack: ['Next.js', 'CRM Automation', 'WhatsApp API'],
+    metric: '10K+ Clients · 14+ Yrs Proof',
+    recommendedSprint: 'Scale Sprint',
+    image: '/work/lovneet.webp',
+    imageAlt: 'Nutrition by Lovneet editorial clinical nutrition website with Care Finder CTA',
+  },
+  {
+    id: 'lead-desk',
+    title: 'Lead Desk',
+    category: 'Product & SaaS',
+    year: '2026',
+    tagline: 'Editorial CSV Pipeline & Zero-Lock-In Workspace',
+    summary:
+      'High-contrast SaaS workspace turning raw spreadsheets into curated sales momentum with instant CSV-only ingestion, light/dark modes, and friction-free export.',
+    deliverables: [
+      'Product UX & Design System',
+      'Client-Side CSV Engine',
+      'SaaS Frontend Engineering',
+    ],
+    stack: ['React', 'TypeScript', 'Edge Deploy'],
+    metric: 'Zero-Backend CSV Pipeline',
+    recommendedSprint: 'Custom',
+    image: '/work/lead-desk.webp',
+    imageAlt: 'Lead Desk Editorial SaaS landing page for CSV pipeline ingestion',
+  },
+  {
+    id: 'aayush-kumar',
+    title: 'Aayush Kumar',
+    category: 'Editorial',
+    year: '2026',
+    tagline: 'Cinematic 360° Scroll Portfolio Experience',
+    summary:
+      'Interactive creative-technologist portfolio pairing floating frosted navigation with a warm backlit 360° scroll sequence and crisp typographic contrast.',
+    deliverables: [
+      'Creative Direction',
+      '360° Scroll Sequence',
+      'Performance Optimization',
+    ],
+    stack: ['WebGL', 'React', 'GLSL'],
+    metric: '60fps Scroll Choreography',
+    recommendedSprint: 'Launch Sprint',
+    image: '/work/aayush-kumar.webp',
+    imageAlt: 'Aayush Kumar creative technologist portfolio featuring 360 scroll sequence',
+  },
+];
+
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    quote:
+      'Instead of waiting months for three disconnected agencies to align, we had a cohesive flagship direction and working build inside our very first sprint.',
+    author: 'Founder, Heritage Commerce',
+    role: 'Luxury & Editorial Brand',
+    project: 'Katyuri · Launch Sprint',
+    outcome: '7-chapter storytelling live',
+  },
+  {
+    quote:
+      'Every design decision was tied directly to how visitors convert—interactive product hotspots, crisp copy hierarchy, and clean tracking from click to checkout.',
+    author: 'Product Lead, D2C Wellness',
+    role: 'Consumer Health & Rituals',
+    project: 'Mora · Mori · Scale Sprint',
+    outcome: 'Conversion-first storefront',
+  },
+  {
+    quote:
+      'They simplified our entire client intake into a 3-tap Care Finder and handed over a system our internal team could run effortlessly from day one.',
+    author: 'Clinical Practice Team',
+    role: 'Health & Nutrition Platform',
+    project: 'Nutrition by Lovneet · Enable',
+    outcome: 'Automated Care routing',
   },
 ];

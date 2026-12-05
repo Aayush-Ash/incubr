@@ -6,9 +6,9 @@ export function HowWeWork() {
   return (
     <section
       id="how-we-work"
-      className="relative z-10 py-10 sm:py-14 px-4 sm:px-8 scroll-mt-20"
+      className="relative z-10 bg-[#f6f5f0]/96 backdrop-blur-md text-[#11100e] py-20 sm:py-28 scroll-mt-16 border-b border-[#11100e]/10"
     >
-      <div className="mx-auto max-w-[1220px] rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/90 backdrop-blur-md p-6 sm:p-10 lg:p-12 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
+      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
         <Reveal>
           <p className="eyebrow text-[#6a645a] mb-6">HOW WE WORK</p>
 
@@ -22,19 +22,19 @@ export function HowWeWork() {
           </div>
         </Reveal>
 
-        <div className="mt-10 border-t border-[#11100e]/12 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 md:divide-x divide-[#11100e]/10 rounded-2xl bg-[#faf7f0]/80 border border-[#11100e]/10">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 md:divide-x divide-[#11100e]/12 rounded-2xl border border-[#11100e]/12 bg-[#efe9dc]">
           {STUDIO_RULES.map((rule, index) => (
             <Reveal
               key={rule.number}
               delay={index * 90}
-              className="group relative p-7 sm:p-9 transition-colors duration-200 hover:bg-white/80"
+              className="group relative p-7 sm:p-9 transition-colors duration-200 hover:bg-[#faf7f0]"
             >
               <span
                 aria-hidden="true"
                 className="absolute top-0 left-0 h-[2px] w-0 bg-[#fc4d18] transition-all duration-300 ease-out group-hover:w-full"
               />
 
-              <span className="inline-block font-mono text-[11px] font-medium tracking-[0.12em] text-[#fc4d18] transition-transform duration-200 group-hover:translate-x-0.5">
+              <span className="inline-block font-mono text-[11px] font-semibold tracking-[0.12em] text-[#db4114] transition-transform duration-200 group-hover:translate-x-0.5">
                 {rule.number}
               </span>
 

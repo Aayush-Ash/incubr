@@ -32,15 +32,15 @@ export function CtaFooter({
     <>
       <section
         id="final-cta"
-        className="relative z-10 py-10 sm:py-14 px-4 sm:px-8"
+        className="relative z-10 overflow-hidden border-y border-black/10 bg-[#fc4d18]/96 backdrop-blur-md text-[#11100e] py-20 sm:py-24"
       >
-        <div className="relative mx-auto max-w-[1220px] overflow-hidden rounded-3xl border border-white/[0.14] bg-[#fc4d18]/92 backdrop-blur-md p-8 sm:p-12 lg:p-14 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/[0.12] blur-3xl"
-          />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/[0.12] blur-3xl"
+        />
 
-          <Reveal className="relative z-10">
+        <div className="relative z-10 mx-auto max-w-[1220px] px-6 sm:px-10">
+          <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <h2 className="lg:col-span-6 font-display font-bold tracking-[-0.03em] leading-[1.03] text-[36px] sm:text-[48px] lg:text-[54px] text-[#11100e]">
                 Ready to build
@@ -77,9 +77,9 @@ export function CtaFooter({
         </div>
       </section>
 
-      <footer className="relative z-10 pb-10 pt-2 px-4 sm:px-8">
-        <div className="mx-auto max-w-[1220px] rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/92 backdrop-blur-md px-6 sm:px-10 lg:px-12 pt-12 pb-8 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-10 pb-12 border-b border-[#11100e]/10">
+      <footer className="relative z-10 bg-[#0e0e0c]/94 backdrop-blur-md text-[#f6f5f0] pt-16 pb-24 sm:pb-20">
+        <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-10 pb-14 border-b border-white/[0.1]">
             <div className="sm:col-span-2 md:col-span-4">
               <a
                 href="/"
@@ -89,25 +89,25 @@ export function CtaFooter({
                     onNavigate('/');
                   }
                 }}
-                className="group font-display text-[17px] tracking-tight text-[#11100e] inline-flex items-center gap-2"
+                className="group font-display text-[17px] tracking-tight text-[#f6f5f0] inline-flex items-center gap-2"
               >
                 <BrandMark className="h-6 w-6 transition-transform duration-200 group-hover:scale-105" />
                 <span className="inline-flex items-baseline gap-0.5">
                   <span className="font-extrabold">incubr</span>
-                  <span className="font-normal text-[#6a645a] transition-colors duration-200 group-hover:text-[#fc4d18]">
+                  <span className="font-normal text-[#8a867e] transition-colors duration-200 group-hover:text-[#fc4d18]">
                     .build
                   </span>
                 </span>
               </a>
 
-              <p className="mt-4 max-w-[280px] text-[13px] leading-[1.6] text-[#4e4a42]">
+              <p className="mt-4 max-w-[280px] text-[13px] leading-[1.6] text-[#9e9a92]">
                 A design and execution studio for companies that want quality
                 and outcomes.
               </p>
             </div>
 
-            <div className="md:col-span-3 md:col-start-6">
-              <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#6a645a]">
+            <div className="md:col-span-2 md:col-start-6">
+              <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#7c776e]">
                 STUDIO
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -121,7 +121,7 @@ export function CtaFooter({
                           onNavigate('/', link.href);
                         }
                       }}
-                      className="inline-block text-[13px] text-[#3d3a34] transition-all duration-200 hover:translate-x-0.5 hover:text-[#11100e]"
+                      className="inline-block text-[13px] text-[#c4bfb5] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                     >
                       {link.label}
                     </a>
@@ -131,7 +131,7 @@ export function CtaFooter({
             </div>
 
             <div className="md:col-span-3">
-              <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#6a645a]">
+              <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#7c776e]">
                 WORK WITH US
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -139,7 +139,7 @@ export function CtaFooter({
                   <button
                     type="button"
                     onClick={onApply}
-                    className="inline-block text-[13px] text-[#3d3a34] transition-all duration-200 hover:translate-x-0.5 hover:text-[#11100e] cursor-pointer"
+                    className="inline-block text-[13px] text-[#c4bfb5] transition-all duration-200 hover:translate-x-0.5 hover:text-white cursor-pointer"
                   >
                     Apply
                   </button>
@@ -147,7 +147,7 @@ export function CtaFooter({
                 <li className="flex items-center gap-2">
                   <a
                     href="mailto:hello@incubr.com"
-                    className="text-[13px] text-[#3d3a34] transition-colors duration-200 hover:text-[#11100e]"
+                    className="text-[13px] text-[#c4bfb5] transition-colors duration-200 hover:text-white"
                   >
                     hello@incubr.com
                   </a>
@@ -155,12 +155,12 @@ export function CtaFooter({
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1 rounded border border-[#11100e]/15 bg-[#faf7f0] px-1.5 py-0.5 text-[10.5px] text-[#4e4a42] transition-colors hover:border-[#11100e]/35 hover:text-[#11100e] cursor-pointer"
+                    className="inline-flex items-center gap-1 rounded border border-white/[0.14] bg-white/[0.04] px-1.5 py-0.5 text-[10.5px] text-[#9e9a92] transition-colors hover:border-white/[0.28] hover:text-white cursor-pointer"
                   >
                     {copied ? (
                       <>
                         <Check aria-hidden="true" className="h-2.5 w-2.5 text-[#fc4d18]" />
-                        <span className="text-[#11100e]">Copied</span>
+                        <span className="text-[#f6f5f0]">Copied</span>
                       </>
                     ) : (
                       <Copy aria-hidden="true" className="h-2.5 w-2.5" />
@@ -171,7 +171,7 @@ export function CtaFooter({
             </div>
 
             <div className="md:col-span-2">
-              <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#6a645a]">
+              <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#7c776e]">
                 LEGAL
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -184,7 +184,7 @@ export function CtaFooter({
                         onNavigate('/privacy');
                       }
                     }}
-                    className="inline-block text-[13px] text-[#3d3a34] transition-all duration-200 hover:translate-x-0.5 hover:text-[#11100e]"
+                    className="inline-block text-[13px] text-[#c4bfb5] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     Privacy Policy
                   </a>
@@ -198,7 +198,7 @@ export function CtaFooter({
                         onNavigate('/terms');
                       }
                     }}
-                    className="inline-block text-[13px] text-[#3d3a34] transition-all duration-200 hover:translate-x-0.5 hover:text-[#11100e]"
+                    className="inline-block text-[13px] text-[#c4bfb5] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
                   >
                     Terms of Service
                   </a>
@@ -208,7 +208,7 @@ export function CtaFooter({
                     <button
                       type="button"
                       onClick={onOpenCookieSettings}
-                      className="inline-block text-[13px] text-[#3d3a34] transition-all duration-200 hover:translate-x-0.5 hover:text-[#11100e] cursor-pointer"
+                      className="inline-block text-[13px] text-[#c4bfb5] transition-all duration-200 hover:translate-x-0.5 hover:text-white cursor-pointer"
                     >
                       Cookie settings
                     </button>
@@ -218,9 +218,9 @@ export function CtaFooter({
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11.5px] text-[#5e5950]">
+          <div className="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11.5px] text-[#7c776e]">
             <p>&copy; {new Date().getFullYear()} Incubr Build. All rights reserved.</p>
-            <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#5e5950]">
+            <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-[#7c776e]">
               DESIGN &bull; BUILD &bull; GROW &bull; ENABLE
             </p>
           </div>

@@ -8,9 +8,9 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative z-10 py-10 sm:py-14 px-4 sm:px-8 scroll-mt-20"
+      className="relative z-10 bg-[#e8e0cf]/96 backdrop-blur-md text-[#11100e] py-20 sm:py-28 scroll-mt-16 border-y border-[#11100e]/10"
     >
-      <div className="mx-auto max-w-[1220px] rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/90 backdrop-blur-md p-6 sm:p-10 lg:p-12 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
+      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
         <Reveal>
           <p className="eyebrow text-[#6a645a] mb-6">PROCESS</p>
 
@@ -34,11 +34,10 @@ export function Process() {
                   onClick={() => setActiveStep(item.index)}
                   className={`group h-full cursor-pointer rounded-xl border p-5 transition-all duration-250 ${
                     isActive
-                      ? 'border-[#fc4d18]/55 bg-white shadow-[0_14px_30px_-18px_rgba(17,16,14,0.28)]'
-                      : 'border-[#11100e]/10 bg-[#faf7f0]/80 hover:border-[#11100e]/25 hover:bg-white/95'
+                      ? 'border-[#fc4d18] bg-white shadow-[0_16px_34px_-18px_rgba(17,16,14,0.3)]'
+                      : 'border-[#11100e]/10 bg-[#faf7f0] hover:border-[#11100e]/25 hover:bg-white'
                   }`}
                 >
-                  {/* Horizontal timeline track */}
                   <div className="flex items-center mb-6">
                     <button
                       type="button"
@@ -52,7 +51,7 @@ export function Process() {
                           ? 'rounded-full bg-[#fc4d18] text-white scale-110 shadow-[0_0_0_5px_rgba(252,77,24,0.16)]'
                           : isPassed
                             ? 'rounded-full bg-[#fc4d18]/20 text-[#db4114] border border-[#fc4d18]/50'
-                            : 'rounded-md border border-[#11100e]/15 bg-white text-[#5e5950] group-hover:border-[#fc4d18]/60 group-hover:text-[#11100e]'
+                            : 'rounded-md border border-[#11100e]/15 bg-[#efe9dc] text-[#5e5950] group-hover:border-[#fc4d18]/60 group-hover:text-[#11100e]'
                       }`}
                     >
                       {isActive ? (
