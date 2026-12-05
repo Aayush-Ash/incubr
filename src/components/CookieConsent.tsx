@@ -19,7 +19,7 @@ export function CookieConsent({
   return (
     <aside
       aria-label="Cookie consent"
-      className="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-[400px] z-40 rounded-2xl border border-[#11100e]/12 bg-[#efe9dc]/96 backdrop-blur-md p-4 sm:p-5 text-[#11100e] shadow-[0_20px_50px_-16px_rgba(0,0,0,0.75)] animate-modal-in"
+      className="fixed bottom-20 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-[400px] z-40 rounded-2xl border border-[#11100e]/12 bg-[#efe9dc]/96 backdrop-blur-md p-4 sm:p-5 text-[#11100e] shadow-[0_20px_50px_-16px_rgba(0,0,0,0.75)] animate-modal-in"
     >
       <div className="flex items-start justify-between gap-3">
         <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#db4114]">
