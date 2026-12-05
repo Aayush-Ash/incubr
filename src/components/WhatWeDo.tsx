@@ -21,23 +21,23 @@ export function WhatWeDo() {
   return (
     <section
       id="what-we-do"
-      className="relative z-10 bg-transparent text-[#f6f5f0] py-20 sm:py-28 scroll-mt-16"
+      className="relative z-10 py-10 sm:py-14 px-4 sm:px-8 scroll-mt-20"
     >
-      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+      <div className="mx-auto max-w-[1220px] rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/90 backdrop-blur-md p-6 sm:p-10 lg:p-12 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <p className="eyebrow text-[#8a867e]">WHAT WE DO</p>
+            <p className="eyebrow text-[#6a645a]">WHAT WE DO</p>
             <SprintBadgeSticker className="hidden sm:inline-flex" />
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-            <h2 className="lg:col-span-6 font-display font-bold tracking-[-0.03em] leading-[1.05] text-[36px] sm:text-[48px] lg:text-[54px] text-[#f6f5f0]">
+            <h2 className="lg:col-span-6 font-display font-bold tracking-[-0.03em] leading-[1.05] text-[36px] sm:text-[48px] lg:text-[54px] text-[#11100e]">
               One studio. The
               <br />
               whole journey.
             </h2>
 
-            <p className="lg:col-span-5 lg:col-start-8 text-[14.5px] sm:text-[15px] leading-[1.6] text-[#b4b0a8]">
+            <p className="lg:col-span-5 lg:col-start-8 text-[14.5px] sm:text-[15px] leading-[1.6] text-[#4e4a42]">
               Most companies stitch together a designer, a developer, an agency
               and a freelancer, and the handoffs eat the results. We run it end
               to end, in four connected stages.
@@ -46,7 +46,7 @@ export function WhatWeDo() {
         </Reveal>
 
         {/* 4-stage track line */}
-        <div className="hidden lg:grid grid-cols-4 gap-4 mt-14 mb-4 items-center">
+        <div className="hidden lg:grid grid-cols-4 gap-4 mt-12 mb-4 items-center">
           {JOURNEY_STAGES.map((stage, idx) => {
             const isActive = idx === activeIndex;
             const isPassed = idx < activeIndex;
@@ -62,16 +62,16 @@ export function WhatWeDo() {
                   <span
                     className={`block h-[6px] rounded-full transition-all duration-300 ease-out ${
                       isActive
-                        ? 'w-6 bg-[#fc4d18] shadow-[0_0_10px_rgba(252,77,24,0.75)]'
+                        ? 'w-6 bg-[#fc4d18] shadow-[0_0_10px_rgba(252,77,24,0.55)]'
                         : isPassed
-                          ? 'w-2.5 bg-[#fc4d18]/70'
-                          : 'w-2 bg-[#4a4741] hover:bg-[#9e9a92]'
+                          ? 'w-2.5 bg-[#fc4d18]/75'
+                          : 'w-2 bg-[#11100e]/25 hover:bg-[#11100e]/50'
                     }`}
                   />
                 </button>
-                <div className="relative ml-2 h-px flex-1 overflow-hidden bg-white/[0.12]">
+                <div className="relative ml-2 h-px flex-1 overflow-hidden bg-[#11100e]/12">
                   <div
-                    className="h-full bg-[#fc4d18]/75 transition-all duration-500 ease-out"
+                    className="h-full bg-[#fc4d18]/80 transition-all duration-500 ease-out"
                     style={{
                       width: isPassed ? '100%' : isActive ? '35%' : '0%',
                     }}
@@ -81,7 +81,7 @@ export function WhatWeDo() {
                   <span
                     className={`ml-1.5 h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
                       activeIndex === JOURNEY_STAGES.length - 1
-                        ? 'bg-[#fc4d18] shadow-[0_0_8px_rgba(252,77,24,0.8)]'
+                        ? 'bg-[#fc4d18]'
                         : 'bg-[#fc4d18]/50'
                     }`}
                   />
@@ -91,7 +91,7 @@ export function WhatWeDo() {
           })}
         </div>
 
-        {/* 4 translucent glass stage cards revealing neurons behind */}
+        {/* 4 crisp cards inside warm beige panel */}
         <div className="mt-10 lg:mt-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {JOURNEY_STAGES.map((stage, idx) => {
             const isActive = idx === activeIndex;
@@ -102,10 +102,10 @@ export function WhatWeDo() {
                   onMouseMove={handleMouseMove}
                   onMouseLeave={() => setSpotlight(null)}
                   onClick={() => setActiveIndex(idx)}
-                  className={`group relative flex w-full flex-col justify-between overflow-hidden rounded-xl border p-6 sm:p-7 backdrop-blur-[5px] transition-all duration-300 ease-out cursor-default ${
+                  className={`group relative flex w-full flex-col justify-between overflow-hidden rounded-xl border p-6 transition-all duration-300 ease-out cursor-default ${
                     isActive
-                      ? 'border-[#fc4d18]/45 bg-[#1b1412]/42 -translate-y-1 shadow-[0_20px_40px_-24px_rgba(252,77,24,0.3)]'
-                      : 'border-white/[0.11] bg-[#141311]/34 hover:border-white/[0.22] hover:bg-[#161513]/45 hover:-translate-y-0.5'
+                      ? 'border-[#fc4d18]/50 bg-[#141311] text-[#f6f5f0] -translate-y-1 shadow-[0_20px_40px_-24px_rgba(17,16,14,0.55)]'
+                      : 'border-[#11100e]/12 bg-[#181613]/95 text-[#f6f5f0] hover:border-[#fc4d18]/30 hover:-translate-y-0.5'
                   }`}
                 >
                   {isActive && spotlight && (
@@ -143,7 +143,7 @@ export function WhatWeDo() {
                       {stage.tagline}
                     </p>
 
-                    <div className="mt-4 overflow-hidden rounded-lg border border-white/[0.09] bg-[#0e0e0c]/70">
+                    <div className="mt-4 overflow-hidden rounded-lg border border-white/[0.09] bg-[#0e0e0c]">
                       <img
                         src={stage.image}
                         alt={stage.imageAlt}
@@ -154,12 +154,12 @@ export function WhatWeDo() {
                       />
                     </div>
 
-                    <p className="mt-4 text-[13.5px] leading-[1.55] text-[#b4b0a8]">
+                    <p className="mt-4 text-[13.5px] leading-[1.55] text-[#c4bfb5]">
                       {stage.summary}
                     </p>
 
                     <div
-                      className={`my-6 h-px w-full transition-colors duration-300 ${
+                      className={`my-5 h-px w-full transition-colors duration-300 ${
                         isActive ? 'bg-[#fc4d18]/25' : 'bg-white/[0.1]'
                       }`}
                     />
@@ -177,7 +177,7 @@ export function WhatWeDo() {
                           <h4 className="text-[13px] font-semibold text-[#f6f5f0] transition-colors duration-200 group-hover/item:text-white">
                             {cap.title}
                           </h4>
-                          <p className="mt-0.5 text-[12px] leading-[1.45] text-[#8a867e] transition-colors duration-200 group-hover/item:text-[#b4b0a8]">
+                          <p className="mt-0.5 text-[12px] leading-[1.45] text-[#9e9a92] transition-colors duration-200 group-hover/item:text-[#c4bfb5]">
                             {cap.description}
                           </p>
                         </li>

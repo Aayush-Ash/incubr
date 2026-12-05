@@ -6,31 +6,31 @@ interface LegalPageProps {
 
 export function PrivacyPage({ onNavigateHome }: LegalPageProps) {
   return (
-    <section className="relative z-10 mx-auto max-w-[820px] px-6 sm:px-10 pt-32 pb-24 text-[#f6f5f0]">
+    <section className="relative z-10 mx-auto max-w-[860px] px-5 sm:px-10 pt-28 pb-20">
       <a
         href="/"
         onClick={(e) => {
           e.preventDefault();
           onNavigateHome();
         }}
-        className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.12em] text-[#fc4d18] hover:underline underline-offset-4"
+        className="inline-flex items-center gap-2 rounded-full bg-[#efe9dc]/90 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#11100e] hover:bg-white"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
+        <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 text-[#fc4d18]" />
         <span>Back to studio</span>
       </a>
 
-      <div className="mt-8 rounded-2xl border border-white/[0.1] bg-[#141311]/75 backdrop-blur-md p-7 sm:p-11">
-        <p className="eyebrow text-[#8a867e]">LEGAL</p>
+      <div className="mt-6 rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/94 backdrop-blur-md p-7 sm:p-11 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
+        <p className="eyebrow text-[#6a645a]">LEGAL</p>
         <h1 className="mt-4 font-display text-[36px] sm:text-[48px] font-bold tracking-[-0.03em] leading-[1.05]">
           Privacy Policy
         </h1>
-        <p className="mt-3 font-mono text-[11.5px] text-[#8a867e]">
+        <p className="mt-3 font-mono text-[11.5px] text-[#6a645a]">
           Last updated: December 5, 2026 &bull; Incubr Build
         </p>
 
-        <div className="mt-8 space-y-6 text-[14.5px] leading-[1.7] text-[#c4bfb5]">
+        <div className="mt-8 space-y-6 text-[14.5px] leading-[1.7] text-[#3d3a34]">
           <section>
-            <h2 className="font-display text-[18px] font-semibold text-[#f6f5f0]">
+            <h2 className="font-display text-[18px] font-semibold text-[#11100e]">
               1. Information We Collect
             </h2>
             <p className="mt-2">
@@ -41,7 +41,7 @@ export function PrivacyPage({ onNavigateHome }: LegalPageProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-[18px] font-semibold text-[#f6f5f0]">
+            <h2 className="font-display text-[18px] font-semibold text-[#11100e]">
               2. How We Use Your Information
             </h2>
             <p className="mt-2">
@@ -52,19 +52,22 @@ export function PrivacyPage({ onNavigateHome }: LegalPageProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-[18px] font-semibold text-[#f6f5f0]">
+            <h2 className="font-display text-[18px] font-semibold text-[#11100e]">
               3. Cookies &amp; Analytics
             </h2>
             <p className="mt-2">
               We store a minimal preference key in your browser&apos;s{' '}
-              <code>localStorage</code> to remember your cookie consent choice.
-              Privacy-first Vercel Web Analytics only records aggregated page
-              and interaction metrics when permitted by your consent settings.
+              <code className="rounded bg-[#11100e]/8 px-1.5 py-0.5 text-[13px]">
+                localStorage
+              </code>{' '}
+              to remember your cookie consent choice. Privacy-first Vercel Web
+              Analytics only records aggregated page and interaction metrics
+              when permitted by your consent settings.
             </p>
           </section>
 
           <section>
-            <h2 className="font-display text-[18px] font-semibold text-[#f6f5f0]">
+            <h2 className="font-display text-[18px] font-semibold text-[#11100e]">
               4. Data Retention &amp; Your Rights
             </h2>
             <p className="mt-2">
@@ -72,7 +75,7 @@ export function PrivacyPage({ onNavigateHome }: LegalPageProps) {
               personal information we hold at any time by emailing{' '}
               <a
                 href="mailto:hello@incubr.com"
-                className="text-[#fc4d18] underline underline-offset-4"
+                className="font-medium text-[#db4114] underline underline-offset-4"
               >
                 hello@incubr.com
               </a>
@@ -87,31 +90,31 @@ export function PrivacyPage({ onNavigateHome }: LegalPageProps) {
 
 export function TermsPage({ onNavigateHome }: LegalPageProps) {
   return (
-    <section className="relative z-10 mx-auto max-w-[820px] px-6 sm:px-10 pt-32 pb-24 text-[#f6f5f0]">
+    <section className="relative z-10 mx-auto max-w-[860px] px-5 sm:px-10 pt-28 pb-20">
       <a
         href="/"
         onClick={(e) => {
           e.preventDefault();
           onNavigateHome();
         }}
-        className="inline-flex items-center gap-2 font-mono text-[11.5px] uppercase tracking-[0.12em] text-[#fc4d18] hover:underline underline-offset-4"
+        className="inline-flex items-center gap-2 rounded-full bg-[#efe9dc]/90 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#11100e] hover:bg-white"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
+        <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5 text-[#fc4d18]" />
         <span>Back to studio</span>
       </a>
 
-      <div className="mt-8 rounded-2xl border border-white/[0.1] bg-[#141311]/75 backdrop-blur-md p-7 sm:p-11">
-        <p className="eyebrow text-[#8a867e]">LEGAL</p>
+      <div className="mt-6 rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/94 backdrop-blur-md p-7 sm:p-11 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
+        <p className="eyebrow text-[#6a645a]">LEGAL</p>
         <h1 className="mt-4 font-display text-[36px] sm:text-[48px] font-bold tracking-[-0.03em] leading-[1.05]">
           Terms of Service
         </h1>
-        <p className="mt-3 font-mono text-[11.5px] text-[#8a867e]">
+        <p className="mt-3 font-mono text-[11.5px] text-[#6a645a]">
           Last updated: December 5, 2026 &bull; Incubr Build
         </p>
 
-        <div className="mt-8 space-y-6 text-[14.5px] leading-[1.7] text-[#c4bfb5]">
+        <div className="mt-8 space-y-6 text-[14.5px] leading-[1.7] text-[#3d3a34]">
           <section>
-            <h2 className="font-display text-[18px] font-semibold text-[#f6f5f0]">
+            <h2 className="font-display text-[18px] font-semibold text-[#11100e]">
               1. Scope of Website
             </h2>
             <p className="mt-2">
@@ -124,7 +127,7 @@ export function TermsPage({ onNavigateHome }: LegalPageProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-[18px] font-semibold text-[#f6f5f0]">
+            <h2 className="font-display text-[18px] font-semibold text-[#11100e]">
               2. Intellectual Property
             </h2>
             <p className="mt-2">
@@ -137,7 +140,7 @@ export function TermsPage({ onNavigateHome }: LegalPageProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-[18px] font-semibold text-[#f6f5f0]">
+            <h2 className="font-display text-[18px] font-semibold text-[#11100e]">
               3. Acceptable Use &amp; Availability
             </h2>
             <p className="mt-2">
@@ -148,14 +151,14 @@ export function TermsPage({ onNavigateHome }: LegalPageProps) {
           </section>
 
           <section>
-            <h2 className="font-display text-[18px] font-semibold text-[#f6f5f0]">
+            <h2 className="font-display text-[18px] font-semibold text-[#11100e]">
               4. Contact
             </h2>
             <p className="mt-2">
               Questions regarding these terms can be sent to{' '}
               <a
                 href="mailto:hello@incubr.com"
-                className="text-[#fc4d18] underline underline-offset-4"
+                className="font-medium text-[#db4114] underline underline-offset-4"
               >
                 hello@incubr.com
               </a>

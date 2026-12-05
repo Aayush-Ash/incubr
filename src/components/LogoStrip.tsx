@@ -94,16 +94,16 @@ export function LogoStrip() {
   return (
     <section
       aria-label="Platforms and stack we ship with"
-      className="relative z-10 border-y border-white/[0.08] bg-[#12110f]/45 backdrop-blur-[5px] py-8 sm:py-9"
+      className="relative z-10 py-6 sm:py-8 px-4 sm:px-8"
     >
-      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+      <div className="mx-auto max-w-[1220px] rounded-2xl border border-[#11100e]/10 bg-[#efe9dc]/90 backdrop-blur-md px-6 py-7 sm:px-9 text-[#11100e] shadow-[0_20px_50px_-24px_rgba(0,0,0,0.65)]">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="shrink-0">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#8a867e]">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#6a645a]">
                 STACK &amp; PLATFORMS
               </p>
-              <p className="mt-1 text-[12.5px] text-[#b4b0a8]">
+              <p className="mt-1 text-[12.5px] text-[#4e4a42]">
                 Shipped on modern tools your team owns.
               </p>
             </div>
@@ -112,16 +112,16 @@ export function LogoStrip() {
               {STACK_LOGOS.map((item) => (
                 <li
                   key={item.name}
-                  className="group flex items-center gap-2.5 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-2.5 text-[#a7a298] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#fc4d18]/45 hover:bg-white/[0.06] hover:text-[#f6f5f0]"
+                  className="group flex items-center gap-2.5 rounded-lg border border-[#11100e]/10 bg-[#faf7f0]/80 px-3 py-2.5 text-[#3f3c35] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#fc4d18]/50 hover:bg-white hover:text-[#11100e]"
                 >
                   <span className="transition-colors duration-200 group-hover:text-[#fc4d18]">
                     {item.svg}
                   </span>
                   <div className="min-w-0">
-                    <p className="font-display text-[12px] font-semibold tracking-tight leading-none text-[#f6f5f0]">
+                    <p className="font-display text-[12px] font-semibold tracking-tight leading-none text-[#11100e]">
                       {item.name}
                     </p>
-                    <p className="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.06em] text-[#7c776e]">
+                    <p className="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.06em] text-[#6a645a]">
                       {item.role}
                     </p>
                   </div>

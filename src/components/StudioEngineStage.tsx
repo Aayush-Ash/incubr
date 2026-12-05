@@ -1067,7 +1067,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
           </span>
         </div>
 
-        {/* Hero Copy */}
+        {/* Hero Copy in Warm Beige Shaded Box */}
         <div
           className="relative z-10 mx-auto w-full min-w-0 max-w-[1220px] px-5 sm:px-10"
           style={{
@@ -1076,30 +1076,30 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
             transition: isReady ? 'opacity 0.55s ease' : 'none',
           }}
         >
-          <div className="max-w-[600px] min-w-0">
-            <p className="eyebrow text-[#9e9a92] mb-4 sm:mb-6">
+          <div className="max-w-[590px] min-w-0 rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/92 backdrop-blur-md p-6 sm:p-9 lg:p-10 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.8)]">
+            <p className="eyebrow text-[#6a645a] mb-4 sm:mb-5">
               DESIGN &amp; EXECUTION STUDIO
             </p>
 
-            <h1 className="font-display font-bold text-[#f6f5f0] tracking-[-0.04em] leading-[1.02] text-[33px] sm:text-[54px] lg:text-[64px]">
+            <h1 className="font-display font-bold text-[#11100e] tracking-[-0.04em] leading-[1.02] text-[33px] sm:text-[52px] lg:text-[60px]">
               We design, build
               <br />
               and grow brands
               <br />
-              that <span className="text-[#fc4d18]">run themselves.</span>
+              that <span className="text-[#db4114]">run themselves.</span>
             </h1>
 
-            <p className="mt-6 max-w-[440px] text-[15px] sm:text-[16px] leading-[1.6] text-[#a7a298]">
+            <p className="mt-5 max-w-[440px] text-[15px] sm:text-[15.5px] leading-[1.6] text-[#4e4a42]">
               Incubr Build is a studio for companies that refuse to choose
               between quality and results. We craft digital products to a high
               standard, then wire them to leads, revenue and retention.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={onApply}
-                className="group inline-flex items-center gap-2 rounded-full bg-[#fc4d18] px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-6px_rgba(252,77,24,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e54110] active:translate-y-0 cursor-pointer"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#fc4d18] px-6 py-3 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-6px_rgba(252,77,24,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e54110] active:translate-y-0 cursor-pointer"
               >
                 <span>Apply to work with us</span>
                 <ArrowRight
@@ -1110,19 +1110,19 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
 
               <a
                 href="#what-we-do"
-                className="inline-flex items-center rounded-full border border-white/[0.18] bg-white/[0.04] px-6 py-3 text-[13.5px] font-medium text-[#f6f5f0] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-white/[0.35] hover:bg-white/[0.09] cursor-pointer"
+                className="inline-flex items-center rounded-full border border-[#11100e]/15 bg-[#faf7f0]/80 px-6 py-3 text-[13.5px] font-medium text-[#11100e] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#11100e]/35 hover:bg-white cursor-pointer"
               >
                 See what we do
               </a>
             </div>
 
-            <div className="mt-9 hidden sm:grid grid-cols-3 gap-6 border-t border-white/[0.1] pt-5 max-w-[500px]">
+            <div className="mt-7 hidden sm:grid grid-cols-3 gap-6 border-t border-[#11100e]/10 pt-5 max-w-[500px]">
               {HERO_METRICS.map((m) => (
                 <div key={m.label}>
-                  <p className="font-display text-[13.5px] font-semibold text-[#f6f5f0]">
+                  <p className="font-display text-[13.5px] font-semibold text-[#11100e]">
                     {m.label}
                   </p>
-                  <p className="mt-0.5 text-[11.5px] text-[#8a867e]">
+                  <p className="mt-0.5 text-[11.5px] text-[#5e5950]">
                     {m.value}
                   </p>
                 </div>
@@ -1130,7 +1130,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
             </div>
           </div>
 
-          <div className="mt-12 hidden lg:flex items-center justify-between text-[#f6f5f0]/55 pointer-events-none">
+          <div className="mt-8 hidden lg:flex items-center justify-between text-[#f6f5f0]/70 pointer-events-none">
             <span className="font-mono text-[11px] uppercase tracking-[0.14em]">
               Drag to orbit 3D &bull; Click to pulse
             </span>

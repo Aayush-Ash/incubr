@@ -19,23 +19,23 @@ export function CookieConsent({
   return (
     <aside
       aria-label="Cookie consent"
-      className="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-[400px] z-40 rounded-2xl border border-white/[0.14] bg-[#141311]/94 backdrop-blur-md p-4 sm:p-5 text-[#f6f5f0] shadow-[0_20px_50px_-16px_rgba(0,0,0,0.85)] animate-modal-in"
+      className="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-auto sm:max-w-[400px] z-40 rounded-2xl border border-[#11100e]/12 bg-[#efe9dc]/96 backdrop-blur-md p-4 sm:p-5 text-[#11100e] shadow-[0_20px_50px_-16px_rgba(0,0,0,0.75)] animate-modal-in"
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#fc4d18]">
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#db4114]">
           PRIVACY &amp; COOKIES
         </p>
         <button
           type="button"
           onClick={onClose}
           aria-label="Dismiss cookie banner"
-          className="rounded-full p-1 text-[#8a867e] hover:bg-white/10 hover:text-white cursor-pointer"
+          className="rounded-full p-1 text-[#6a645a] hover:bg-[#11100e]/8 hover:text-[#11100e] cursor-pointer"
         >
-          <X className="h-3.5 w-3.5" />
+          <X aria-hidden="true" className="h-3.5 w-3.5" />
         </button>
       </div>
 
-      <p className="mt-2 text-[12.5px] leading-[1.55] text-[#c4bfb5]">
+      <p className="mt-2 text-[12.5px] leading-[1.55] text-[#4e4a42]">
         We use essential storage to remember your preferences and privacy-first
         analytics to improve the studio experience. Read our{' '}
         <a
@@ -44,7 +44,7 @@ export function CookieConsent({
             e.preventDefault();
             onOpenPrivacy();
           }}
-          className="text-[#f6f5f0] underline underline-offset-4 hover:text-[#fc4d18]"
+          className="font-medium text-[#11100e] underline underline-offset-4 hover:text-[#db4114]"
         >
           Privacy Policy
         </a>
@@ -62,7 +62,7 @@ export function CookieConsent({
         <button
           type="button"
           onClick={() => onAccept('essential')}
-          className="rounded-full border border-white/[0.16] bg-white/[0.04] px-4 py-2 text-[12px] font-medium text-[#d4d0c8] transition-colors hover:border-white/[0.3] hover:text-white cursor-pointer"
+          className="rounded-full border border-[#11100e]/15 bg-[#faf7f0] px-4 py-2 text-[12px] font-medium text-[#11100e] transition-colors hover:border-[#11100e]/35 hover:bg-white cursor-pointer"
         >
           Essential only
         </button>

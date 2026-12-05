@@ -8,20 +8,20 @@ export function Process() {
   return (
     <section
       id="process"
-      className="relative z-10 bg-transparent text-[#f6f5f0] py-20 sm:py-28 scroll-mt-16"
+      className="relative z-10 py-10 sm:py-14 px-4 sm:px-8 scroll-mt-20"
     >
-      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+      <div className="mx-auto max-w-[1220px] rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/90 backdrop-blur-md p-6 sm:p-10 lg:p-12 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
         <Reveal>
-          <p className="eyebrow text-[#8a867e] mb-6">PROCESS</p>
+          <p className="eyebrow text-[#6a645a] mb-6">PROCESS</p>
 
-          <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.04] text-[36px] sm:text-[48px] lg:text-[54px] text-[#f6f5f0] max-w-[660px]">
+          <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.04] text-[36px] sm:text-[48px] lg:text-[54px] text-[#11100e] max-w-[660px]">
             From application to
             <br />
             always improving.
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
           {PROCESS_STEPS.map((item, idx) => {
             const isActive = item.index === activeStep;
             const isPassed = item.index < activeStep;
@@ -32,10 +32,10 @@ export function Process() {
                 <div
                   onMouseEnter={() => setActiveStep(item.index)}
                   onClick={() => setActiveStep(item.index)}
-                  className={`group h-full cursor-pointer rounded-xl border p-5 backdrop-blur-[4px] transition-all duration-250 ${
+                  className={`group h-full cursor-pointer rounded-xl border p-5 transition-all duration-250 ${
                     isActive
-                      ? 'border-[#fc4d18]/45 bg-[#191412]/46'
-                      : 'border-white/[0.09] bg-[#141311]/30 hover:border-white/[0.2] hover:bg-[#161513]/42'
+                      ? 'border-[#fc4d18]/55 bg-white shadow-[0_14px_30px_-18px_rgba(17,16,14,0.28)]'
+                      : 'border-[#11100e]/10 bg-[#faf7f0]/80 hover:border-[#11100e]/25 hover:bg-white/95'
                   }`}
                 >
                   {/* Horizontal timeline track */}
@@ -49,10 +49,10 @@ export function Process() {
                       aria-label={`Select ${item.step}: ${item.title}`}
                       className={`flex h-6 w-6 shrink-0 items-center justify-center text-[10.5px] font-mono font-medium transition-all duration-300 cursor-pointer ${
                         isActive
-                          ? 'rounded-full bg-[#fc4d18] text-white scale-110 shadow-[0_0_0_5px_rgba(252,77,24,0.18)]'
+                          ? 'rounded-full bg-[#fc4d18] text-white scale-110 shadow-[0_0_0_5px_rgba(252,77,24,0.16)]'
                           : isPassed
-                            ? 'rounded-full bg-[#fc4d18]/25 text-[#fc4d18] border border-[#fc4d18]/50'
-                            : 'rounded-md border border-white/[0.16] bg-white/[0.05] text-[#9e9a92] group-hover:border-[#fc4d18]/50 group-hover:text-white'
+                            ? 'rounded-full bg-[#fc4d18]/20 text-[#db4114] border border-[#fc4d18]/50'
+                            : 'rounded-md border border-[#11100e]/15 bg-white text-[#5e5950] group-hover:border-[#fc4d18]/60 group-hover:text-[#11100e]'
                       }`}
                     >
                       {isActive ? (
@@ -63,7 +63,7 @@ export function Process() {
                     </button>
 
                     {!isLast && (
-                      <div className="hidden lg:block ml-2 h-px flex-1 overflow-hidden bg-white/[0.12]">
+                      <div className="hidden lg:block ml-2 h-px flex-1 overflow-hidden bg-[#11100e]/12">
                         <div
                           className="h-full bg-[#fc4d18] transition-all duration-400 ease-out"
                           style={{
@@ -76,17 +76,17 @@ export function Process() {
 
                   <span
                     className={`font-mono text-[10.5px] tracking-[0.14em] uppercase transition-colors duration-200 ${
-                      isActive ? 'text-[#fc4d18]' : 'text-[#8a867e]'
+                      isActive ? 'text-[#db4114]' : 'text-[#6a645a]'
                     }`}
                   >
                     {item.step}
                   </span>
 
-                  <h3 className="mt-2 font-display text-[17px] font-bold tracking-[-0.01em] text-[#f6f5f0] transition-transform duration-200 group-hover:translate-x-0.5">
+                  <h3 className="mt-2 font-display text-[17px] font-bold tracking-[-0.01em] text-[#11100e] transition-transform duration-200 group-hover:translate-x-0.5">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2.5 text-[13px] leading-[1.55] text-[#a7a298] transition-colors duration-200 group-hover:text-[#d4d0c8]">
+                  <p className="mt-2.5 text-[13px] leading-[1.55] text-[#4e4a42] transition-colors duration-200 group-hover:text-[#11100e]">
                     {item.description}
                   </p>
                 </div>
