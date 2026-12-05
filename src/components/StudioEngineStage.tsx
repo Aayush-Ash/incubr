@@ -231,8 +231,9 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
           uAssemble: { value: reducedMotion ? 1 : 0 },
           uMorph: { value: 0 },
           uPagePan: { value: 0 },
-          uDesktopOffset: { value: w0 >= 1024 ? 1.15 : 0.0 },
-          uMobileLift: { value: w0 < 1024 ? 0.92 : 0.0 },
+          uDesktopOffset: { value: w0 >= 1024 ? 1.56 : 0.0 },
+          uMobileLift: { value: w0 < 1024 ? 0.24 : 0.0 },
+          uEngineScale: { value: w0 >= 1024 ? 0.86 : 1.44 },
           uSize: { value: 25 * dpr },
           uGlint: { value: -9 },
           uShine: { value: 99 },
@@ -268,6 +269,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
             uniform float uPagePan;
             uniform float uDesktopOffset;
             uniform float uMobileLift;
+            uniform float uEngineScale;
             uniform float uSize;
             uniform float uGlint;
             uniform float uShine;
@@ -347,8 +349,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
               float rx = clamp(uDrag.y + uHead.y * 0.28, -1.15, 1.15);
               mat3 globalTurn = rotY(ry) * rotX(rx);
 
-              float engineScale = (uDesktopOffset > 0.1) ? 0.86 : ((uMobileLift > 0.1) ? 0.66 : 1.0);
-              vec3 turnedEngine = globalTurn * (spunPos * engineScale) + offsetVec;
+              vec3 turnedEngine = globalTurn * (spunPos * uEngineScale) + offsetVec;
               vec3 turnedNorm = normalize(globalTurn * spunNorm);
 
               // Subtle precision hum
@@ -704,7 +705,8 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
           const pxWorld = (2 * baseDist * tan15) / h;
           engineUniforms.uRingRadius.value = RING_RADIUS_PX * pxWorld;
           engineUniforms.uDesktopOffset.value = w >= 1024 ? 1.56 : 0.0;
-          engineUniforms.uMobileLift.value = w < 1024 ? 1.82 : 0.0;
+          engineUniforms.uMobileLift.value = w < 1024 ? 0.24 : 0.0;
+          engineUniforms.uEngineScale.value = w >= 1024 ? 0.86 : 1.44;
 
           const bucket = Math.round(aspect * 10);
           if (bucket !== lastAspectBucket) {
@@ -1033,14 +1035,10 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
       <section
         ref={heroRef}
         aria-label="Incubr Build Interactive 3D Studio Engine Hero"
-        className={`relative bg-[#0e0e0c] min-h-[100svh] lg:min-h-[108vh] flex items-end lg:items-center text-[#f6f5f0] pt-[305px] pb-24 lg:pt-16 lg:pb-20 select-none overflow-x-clip ${
+        className={`relative bg-[#0e0e0c] min-h-[100svh] lg:min-h-[108vh] flex items-center text-[#f6f5f0] pt-20 pb-24 lg:pt-16 lg:pb-20 select-none overflow-x-clip ${
           isDraggingUI ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#0e0e0c]/95 via-[#0e0e0c]/65 to-transparent lg:hidden"
-        />
 
         {/* 96-Dot Ring Loader */}
         <div
@@ -1090,7 +1088,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
             transition: isReady ? 'opacity 0.55s ease' : 'none',
           }}
         >
-          <div className="max-w-[540px] min-w-0 rounded-3xl border border-white/55 bg-gradient-to-br from-[#faf7f0]/86 via-[#efe9dc]/76 to-[#e6dfd0]/68 backdrop-blur-2xl backdrop-saturate-150 p-5 sm:p-8 lg:p-9 text-[#11100e] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75),inset_0_1px_1px_rgba(255,255,255,0.75)]">
+          <div className="max-w-[540px] min-w-0 rounded-3xl border border-white/55 bg-gradient-to-br from-[#faf7f0]/68 via-[#efe9dc]/58 to-[#e6dfd0]/52 lg:from-[#faf7f0]/86 lg:via-[#efe9dc]/76 lg:to-[#e6dfd0]/68 backdrop-blur-[5px] lg:backdrop-blur-2xl backdrop-saturate-150 p-6 sm:p-8 lg:p-9 text-[#11100e] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75),inset_0_1px_1px_rgba(255,255,255,0.75)]">
             <p className="eyebrow text-[#6a645a] mb-3 sm:mb-4">
               DESIGN &amp; EXECUTION STUDIO
             </p>
@@ -1100,7 +1098,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
               <br />
               and grow brands
               <br />
-              that <span className="text-[#db4114]">run themselves.</span>
+              that <span className="text-[#c6360c] lg:text-[#db4114]">run themselves.</span>
             </h1>
 
             <p className="mt-3.5 sm:mt-5 max-w-[440px] text-[14px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.6] text-[#3f3b34]">
