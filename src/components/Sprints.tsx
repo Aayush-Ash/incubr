@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { SPRINT_PACKAGES, type SprintTrack } from '../data/studioData';
 import { Reveal } from './Reveal';
+import { StudioStickerPack } from './StudioStickers';
 
 interface SprintsProps {
   onSelectSprint: (sprint: SprintTrack) => void;
@@ -25,6 +26,10 @@ export function Sprints({ onSelectSprint }: SprintsProps) {
               Every engagement runs in focused sprints. Choose the shape that fits
               where you are now; we&apos;ll scope the details together.
             </p>
+          </div>
+
+          <div className="mt-7">
+            <StudioStickerPack />
           </div>
         </Reveal>
 

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/studioData';
+import { BrandMark } from './BrandMark';
 
 interface NavbarProps {
   onApply: () => void;
@@ -102,11 +103,14 @@ export function Navbar({ onApply, onNavigate }: NavbarProps) {
               onNavigate('/');
             }
           }}
-          className="group font-display text-[17px] tracking-tight flex items-baseline gap-0.5 transition-opacity hover:opacity-85"
+          className="group font-display text-[17px] tracking-tight flex items-center gap-2 transition-opacity hover:opacity-90"
         >
-          <span className="font-extrabold">incubr</span>
-          <span className="font-normal text-[#8a867e] transition-colors duration-200 group-hover:text-[#fc4d18]">
-            .build
+          <BrandMark className="h-6 w-6 transition-transform duration-200 group-hover:scale-105" />
+          <span className="flex items-baseline gap-0.5">
+            <span className="font-extrabold">incubr</span>
+            <span className="font-normal text-[#8a867e] transition-colors duration-200 group-hover:text-[#fc4d18]">
+              .build
+            </span>
           </span>
         </a>
 

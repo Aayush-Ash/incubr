@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import { NAV_LINKS } from '../data/studioData';
 import { Reveal } from './Reveal';
+import { BrandMark } from './BrandMark';
+import { RunsItselfSeal } from './StudioStickers';
 
 interface CtaFooterProps {
   onApply: () => void;
@@ -55,17 +57,20 @@ export function CtaFooter({
                   within two business days.
                 </p>
 
-                <button
-                  type="button"
-                  onClick={onApply}
-                  className="group mt-7 inline-flex items-center gap-2.5 rounded-full bg-[#11100e] px-6 py-3.5 text-[13.5px] font-semibold text-white shadow-[0_14px_30px_-10px_rgba(17,16,14,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1e1c18] hover:shadow-[0_18px_36px_-10px_rgba(17,16,14,0.55)] active:translate-y-0 active:scale-[0.98] cursor-pointer"
-                >
-                  <span>Apply to work with us</span>
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
-                  />
-                </button>
+                <div className="mt-7 flex flex-wrap items-center gap-6">
+                  <button
+                    type="button"
+                    onClick={onApply}
+                    className="group inline-flex items-center gap-2.5 rounded-full bg-[#11100e] px-6 py-3.5 text-[13.5px] font-semibold text-white shadow-[0_14px_30px_-10px_rgba(17,16,14,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1e1c18] hover:shadow-[0_18px_36px_-10px_rgba(17,16,14,0.55)] active:translate-y-0 active:scale-[0.98] cursor-pointer"
+                  >
+                    <span>Apply to work with us</span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                    />
+                  </button>
+                  <RunsItselfSeal className="hidden sm:inline-block" />
+                </div>
               </div>
             </div>
           </Reveal>
@@ -84,11 +89,14 @@ export function CtaFooter({
                     onNavigate('/');
                   }
                 }}
-                className="group font-display text-[17px] tracking-tight text-[#f6f5f0] inline-flex items-baseline gap-0.5"
+                className="group font-display text-[17px] tracking-tight text-[#f6f5f0] inline-flex items-center gap-2"
               >
-                <span className="font-extrabold">incubr</span>
-                <span className="font-normal text-[#8a867e] transition-colors duration-200 group-hover:text-[#fc4d18]">
-                  .build
+                <BrandMark className="h-6 w-6 transition-transform duration-200 group-hover:scale-105" />
+                <span className="inline-flex items-baseline gap-0.5">
+                  <span className="font-extrabold">incubr</span>
+                  <span className="font-normal text-[#8a867e] transition-colors duration-200 group-hover:text-[#fc4d18]">
+                    .build
+                  </span>
                 </span>
               </a>
 

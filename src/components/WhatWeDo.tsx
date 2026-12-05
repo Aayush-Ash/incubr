@@ -2,6 +2,7 @@ import { useState, type MouseEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { JOURNEY_STAGES } from '../data/studioData';
 import { Reveal } from './Reveal';
+import { SprintBadgeSticker } from './StudioStickers';
 
 export function WhatWeDo() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -24,7 +25,10 @@ export function WhatWeDo() {
     >
       <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
         <Reveal>
-          <p className="eyebrow text-[#8a867e] mb-6">WHAT WE DO</p>
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <p className="eyebrow text-[#8a867e]">WHAT WE DO</p>
+            <SprintBadgeSticker className="hidden sm:inline-flex" />
+          </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
             <h2 className="lg:col-span-6 font-display font-bold tracking-[-0.03em] leading-[1.05] text-[36px] sm:text-[48px] lg:text-[54px] text-[#f6f5f0]">
@@ -131,7 +135,7 @@ export function WhatWeDo() {
                       />
                     </div>
 
-                    <h3 className="mt-6 font-display text-[28px] font-bold tracking-[-0.02em] text-[#f6f5f0] transition-transform duration-200 group-hover:translate-x-0.5">
+                    <h3 className="mt-5 font-display text-[28px] font-bold tracking-[-0.02em] text-[#f6f5f0] transition-transform duration-200 group-hover:translate-x-0.5">
                       {stage.title}
                     </h3>
 
@@ -139,7 +143,18 @@ export function WhatWeDo() {
                       {stage.tagline}
                     </p>
 
-                    <p className="mt-3 text-[13.5px] leading-[1.55] text-[#b4b0a8]">
+                    <div className="mt-4 overflow-hidden rounded-lg border border-white/[0.09] bg-[#0e0e0c]/70">
+                      <img
+                        src={stage.image}
+                        alt={stage.imageAlt}
+                        width={960}
+                        height={535}
+                        loading="lazy"
+                        className="aspect-[16/9] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    </div>
+
+                    <p className="mt-4 text-[13.5px] leading-[1.55] text-[#b4b0a8]">
                       {stage.summary}
                     </p>
 

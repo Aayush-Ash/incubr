@@ -1,5 +1,6 @@
 import { STUDIO_RULES } from '../data/studioData';
 import { Reveal } from './Reveal';
+import { DayOneSticker } from './StudioStickers';
 
 export function HowWeWork() {
   return (
@@ -11,11 +12,14 @@ export function HowWeWork() {
         <Reveal>
           <p className="eyebrow text-[#8a867e] mb-6">HOW WE WORK</p>
 
-          <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.04] text-[36px] sm:text-[48px] lg:text-[54px] text-[#f6f5f0] max-w-[520px]">
-            Three rules we
-            <br />
-            don&apos;t break.
-          </h2>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+            <h2 className="font-display font-bold tracking-[-0.03em] leading-[1.04] text-[36px] sm:text-[48px] lg:text-[54px] text-[#f6f5f0] max-w-[520px]">
+              Three rules we
+              <br />
+              don&apos;t break.
+            </h2>
+            <DayOneSticker className="self-start sm:self-end" />
+          </div>
         </Reveal>
 
         <div className="mt-12 border-t border-white/[0.12] grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-0 md:divide-x divide-white/[0.1] rounded-xl bg-[#141311]/32 backdrop-blur-[4px] border border-white/[0.09]">

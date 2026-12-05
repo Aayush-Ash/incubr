@@ -1,13 +1,22 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|studio-engine\\.bin|brain-dots\\.bin|kashy-bust\\.bin|portrait\\.html|favicon\\.svg|apple-touch-icon\\.png|og-image\\.png|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!assets/|images/|studio-engine\\.bin|brain-dots\\.bin|kashy-bust\\.bin|portrait\\.html|favicon\\.svg|apple-touch-icon\\.png|og-image\\.png|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

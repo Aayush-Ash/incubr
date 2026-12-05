@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/Navbar';
+import { LogoStrip } from './components/LogoStrip';
 import { WhatWeDo } from './components/WhatWeDo';
 import { HowWeWork } from './components/HowWeWork';
 import { Sprints } from './components/Sprints';
@@ -163,6 +164,7 @@ export function App() {
         {route === '/' ? (
           <main id="main-content">
             <StudioEngineStage onApply={() => openApplyModal('Not sure yet')} />
+            <LogoStrip />
             <WhatWeDo />
             <HowWeWork />
             <Sprints onSelectSprint={(sprint) => openApplyModal(sprint)} />
