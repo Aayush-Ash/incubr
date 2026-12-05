@@ -94,9 +94,9 @@ export function LogoStrip() {
   return (
     <section
       aria-label="Platforms and stack we ship with"
-      className="relative z-10 border-y border-[#11100e]/10 bg-[#e6dfd0]/96 backdrop-blur-md py-8 sm:py-9 text-[#11100e]"
+      className="relative border-y border-[#11100e]/10 bg-[#e6dfd0] py-8 sm:py-9 text-[#11100e]"
     >
-      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+      <div className="relative z-20 mx-auto max-w-[1220px] px-6 sm:px-10">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="shrink-0">

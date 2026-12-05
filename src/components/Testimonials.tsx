@@ -11,9 +11,9 @@ export function Testimonials({ onApply }: TestimonialsProps) {
     <section
       id="testimonials"
       aria-label="Client recommendations and outcomes"
-      className="relative z-10 bg-[#fc4d18]/95 backdrop-blur-md text-[#11100e] py-20 sm:py-24 border-y border-black/10"
+      className="relative bg-[#fc4d18] text-[#11100e] py-20 sm:py-24 border-y border-black/10"
     >
-      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+      <div className="relative z-20 mx-auto max-w-[1220px] px-6 sm:px-10">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>

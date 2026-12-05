@@ -32,14 +32,14 @@ export function CtaFooter({
     <>
       <section
         id="final-cta"
-        className="relative z-10 overflow-hidden border-y border-black/10 bg-[#fc4d18]/96 backdrop-blur-md text-[#11100e] py-20 sm:py-24"
+        className="relative overflow-hidden border-y border-black/10 bg-[#fc4d18] text-[#11100e] py-20 sm:py-24"
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-white/[0.12] blur-3xl"
         />
 
-        <div className="relative z-10 mx-auto max-w-[1220px] px-6 sm:px-10">
+        <div className="relative z-20 mx-auto max-w-[1220px] px-6 sm:px-10">
           <Reveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <h2 className="lg:col-span-6 font-display font-bold tracking-[-0.03em] leading-[1.03] text-[36px] sm:text-[48px] lg:text-[54px] text-[#11100e]">
@@ -77,8 +77,8 @@ export function CtaFooter({
         </div>
       </section>
 
-      <footer className="relative z-10 bg-[#0e0e0c]/94 backdrop-blur-md text-[#f6f5f0] pt-16 pb-24 sm:pb-20">
-        <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+      <footer className="relative bg-[#0e0e0c] text-[#f6f5f0] pt-16 pb-24 sm:pb-20">
+        <div className="relative z-20 mx-auto max-w-[1220px] px-6 sm:px-10">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-10 pb-14 border-b border-white/[0.1]">
             <div className="sm:col-span-2 md:col-span-4">
               <a

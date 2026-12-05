@@ -11,9 +11,9 @@ export function Sprints({ onSelectSprint }: SprintsProps) {
   return (
     <section
       id="sprints"
-      className="relative z-10 bg-[#11100e]/92 backdrop-blur-md text-[#f6f5f0] py-20 sm:py-28 scroll-mt-16"
+      className="relative bg-[#11100e] text-[#f6f5f0] py-20 sm:py-28 scroll-mt-16"
     >
-      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+      <div className="relative z-20 mx-auto max-w-[1220px] px-6 sm:px-10">
         <Reveal>
           <p className="eyebrow text-[#a7a298] mb-6">ENTRY POINTS</p>
 

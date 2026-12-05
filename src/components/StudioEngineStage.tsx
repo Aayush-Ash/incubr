@@ -176,12 +176,14 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
         if (cancelled || !stageEl) return;
 
         renderer = new THREE.WebGLRenderer({
+          alpha: true,
+          premultipliedAlpha: true,
           antialias: false,
           powerPreference: 'high-performance',
         });
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         renderer.setPixelRatio(dpr);
-        renderer.setClearColor(0x0e0e0c, 1);
+        renderer.setClearColor(0x000000, 0);
         renderer.domElement.style.width = '100%';
         renderer.domElement.style.height = '100%';
         renderer.domElement.style.display = 'block';
@@ -244,13 +246,14 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
           uInk: { value: new THREE.Color(0xd6cfc2) },
           uAccent: { value: new THREE.Color(0xfc4d18) },
           uCream: { value: new THREE.Color(0xf6f5f0) },
+          uCharcoal: { value: new THREE.Color(0x2a2621) },
         };
 
         const engineMat = new THREE.ShaderMaterial({
           uniforms: engineUniforms,
           transparent: true,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: THREE.NormalBlending,
           vertexShader: /* glsl */ `
             attribute float aRand;
             attribute vec2 aShade;
@@ -280,6 +283,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
             varying float vAlpha;
             varying float vShine;
             varying float vEmber;
+            varying float vDarkMix;
 
             mat3 rotY(float a) {
               float c = cos(a), s = sin(a);
@@ -459,10 +463,11 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
                 + glint * 0.80
                 + clickWave * 0.95
                 + shock * 0.90
-                + m * (signalPacket * 0.92),
+                + m * (signalPacket * 0.95 + step(0.58, aRand) * 0.72),
                 0.0,
                 1.0
               );
+              vDarkMix = m * step(aRand, 0.30) * 0.85;
 
               float swell = 1.0 + shine * 0.55 + shock * 0.7 + clickWave * 0.8;
               gl_PointSize = uSize * sizeFactor * swell / depth;
@@ -473,11 +478,13 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
             uniform vec3 uInk;
             uniform vec3 uAccent;
             uniform vec3 uCream;
+            uniform vec3 uCharcoal;
 
             varying float vBright;
             varying float vAlpha;
             varying float vShine;
             varying float vEmber;
+            varying float vDarkMix;
 
             void main() {
               vec2 uv = gl_PointCoord - 0.5;
@@ -486,9 +493,12 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
 
               float alpha = exp(-16.0 * r2) * vAlpha;
               vec3 ink = mix(uInk, uCream, clamp(vShine * 0.6, 0.0, 1.0));
+              ink = mix(ink, uCharcoal, clamp(vDarkMix, 0.0, 1.0));
               ink = mix(ink, uAccent, clamp(vEmber * 0.94, 0.0, 1.0));
 
-              gl_FragColor = vec4(ink * vBright * alpha, 1.0);
+              float pointA = clamp(alpha * clamp(vBright * 1.45, 0.0, 1.0), 0.0, 1.0);
+              vec3 outCol = ink * min(1.45, max(0.88, vBright * 1.15));
+              gl_FragColor = vec4(outCol * pointA, pointA);
             }
           `,
         });
@@ -521,7 +531,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
           uniforms: lineUniforms,
           transparent: true,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: THREE.NormalBlending,
           vertexShader: /* glsl */ `
             attribute float aPhase;
             uniform float uTime;
@@ -557,8 +567,9 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
             void main() {
               float vis = smoothstep(0.45, 0.95, uMorph);
               if (vis < 0.01) discard;
-              vec3 col = mix(uInk * 0.11, uAccent * 0.50, vPulse);
-              gl_FragColor = vec4(col * vis, 1.0);
+              float lineA = clamp(vis * (0.14 + vPulse * 0.45), 0.0, 0.8);
+              vec3 col = mix(uInk, uAccent, vPulse);
+              gl_FragColor = vec4(col * lineA, lineA);
             }
           `,
         });
@@ -583,7 +594,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
           uniforms: lightUniforms,
           transparent: true,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: THREE.NormalBlending,
           vertexShader: /* glsl */ `
             uniform vec3 uPos;
             uniform float uOn;
@@ -604,8 +615,9 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
               if (r > 1.0) discard;
               float core = smoothstep(0.14, 0.08, r);
               float glow = exp(-4.0 * r) * 0.45 + exp(-12.0 * r) * 0.7;
-              vec3 col = mix(uCream, vec3(1.0), core) * (core + glow) * uOn;
-              gl_FragColor = vec4(col, 1.0);
+              vec3 col = mix(uCream, vec3(1.0), core);
+              float lightA = clamp((core + glow) * uOn * 0.75, 0.0, 1.0);
+              gl_FragColor = vec4(col * lightA, lightA);
             }
           `,
         });
@@ -636,7 +648,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
           uniforms: dustUniforms,
           transparent: true,
           depthWrite: false,
-          blending: THREE.AdditiveBlending,
+          blending: THREE.NormalBlending,
           vertexShader: /* glsl */ `
             attribute float aRand;
             uniform float uTime;
@@ -663,7 +675,8 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
               float r2 = dot(uv, uv);
               if (r2 > 0.25) discard;
               float alpha = exp(-16.0 * r2);
-              gl_FragColor = vec4(uInk * vBright * alpha, 1.0);
+              float dustA = clamp(vBright * alpha, 0.0, 1.0);
+              gl_FragColor = vec4(uInk * dustA, dustA);
             }
           `,
         });
@@ -997,8 +1010,8 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
 
   return (
     <>
-      {/* Fixed Global 3D Studio Engine -> 4-Lane Architectural Flow Field till Footer */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#0e0e0c]">
+      {/* Fixed Global 3D Studio Engine -> 4-Lane Architectural Flow Field over page backgrounds, behind boxes & text */}
+      <div className="pointer-events-none fixed inset-0 z-[15] overflow-hidden">
         <div
           ref={stageRef}
           aria-hidden="true"
@@ -1020,7 +1033,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
       <section
         ref={heroRef}
         aria-label="Incubr Build Interactive 3D Studio Engine Hero"
-        className={`relative z-10 min-h-[100svh] lg:min-h-[108vh] flex items-end lg:items-center text-[#f6f5f0] pt-[305px] pb-24 lg:pt-16 lg:pb-20 select-none overflow-x-clip ${
+        className={`relative bg-[#0e0e0c] min-h-[100svh] lg:min-h-[108vh] flex items-end lg:items-center text-[#f6f5f0] pt-[305px] pb-24 lg:pt-16 lg:pb-20 select-none overflow-x-clip ${
           isDraggingUI ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
@@ -1036,7 +1049,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={pct}
-          className={`pointer-events-none fixed inset-0 z-20 grid place-items-center transition-opacity duration-500 delay-150 ${
+          className={`pointer-events-none fixed inset-0 z-30 grid place-items-center transition-opacity duration-500 delay-150 ${
             isReady ? 'opacity-0' : 'opacity-100'
           }`}
         >
@@ -1070,7 +1083,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
 
         {/* Hero Copy in Warm Beige Shaded Box */}
         <div
-          className="relative z-10 mx-auto w-full min-w-0 max-w-[1220px] px-5 sm:px-10"
+          className="relative z-20 mx-auto w-full min-w-0 max-w-[1220px] px-5 sm:px-10"
           style={{
             opacity: isReady ? heroFade : 0,
             transform: `translate3d(0, ${(1 - heroFade) * -32}px, 0)`,

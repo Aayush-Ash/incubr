@@ -53,9 +53,9 @@ export function Portfolio({ onSelectSprint }: PortfolioProps) {
   return (
     <section
       id="work"
-      className="relative z-10 bg-[#efe9dc]/96 backdrop-blur-md text-[#11100e] py-20 sm:py-28 scroll-mt-16 border-y border-[#11100e]/10"
+      className="relative bg-[#efe9dc] text-[#11100e] py-20 sm:py-28 scroll-mt-16 border-y border-[#11100e]/10"
     >
-      <div className="mx-auto max-w-[1220px] px-6 sm:px-10">
+      <div className="relative z-20 mx-auto max-w-[1220px] px-6 sm:px-10">
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div>

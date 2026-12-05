@@ -7,7 +7,7 @@ interface NotFoundProps {
 
 export function NotFound({ onNavigateHome, onApply }: NotFoundProps) {
   return (
-    <section className="relative z-10 flex min-h-[78vh] items-center justify-center px-5 sm:px-10 pt-28 pb-16">
+    <section className="relative z-20 flex min-h-[78vh] items-center justify-center px-5 sm:px-10 pt-28 pb-16">
       <div className="max-w-[560px] rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/94 backdrop-blur-md p-8 sm:p-11 text-center text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
         <p className="eyebrow justify-center text-[#6a645a]">ERROR 404</p>
         <h1 className="mt-4 font-display text-[40px] sm:text-[52px] font-bold tracking-[-0.03em] leading-[1.04]">

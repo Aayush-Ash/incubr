@@ -6,7 +6,7 @@ interface LegalPageProps {
 
 export function PrivacyPage({ onNavigateHome }: LegalPageProps) {
   return (
-    <section className="relative z-10 mx-auto max-w-[860px] px-5 sm:px-10 pt-28 pb-20">
+    <section className="relative z-20 mx-auto max-w-[860px] px-5 sm:px-10 pt-28 pb-20">
       <a
         href="/"
         onClick={(e) => {
@@ -92,7 +92,7 @@ export function PrivacyPage({ onNavigateHome }: LegalPageProps) {
 
 export function TermsPage({ onNavigateHome }: LegalPageProps) {
   return (
-    <section className="relative z-10 mx-auto max-w-[860px] px-5 sm:px-10 pt-28 pb-20">
+    <section className="relative z-20 mx-auto max-w-[860px] px-5 sm:px-10 pt-28 pb-20">
       <a
         href="/"
         onClick={(e) => {
