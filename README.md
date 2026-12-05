@@ -5,7 +5,7 @@
 ## Tech Stack
 - React 19 + TypeScript + Vite
 - Tailwind CSS v4
-- Three.js (`0.170.0`) custom GLSL shaders (`66,000`-dot 3D interactive brain morphing into a full-page 3D neuron network)
+- Three.js (`0.170.0`) custom GLSL shaders (`66,000`-dot 3D kinetic studio engine morphing into a 4-lane architectural flow field)
 - Vercel Web Analytics (consent-aware)
 
 ## Local Development

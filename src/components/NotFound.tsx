@@ -11,7 +11,7 @@ export function NotFound({ onNavigateHome, onApply }: NotFoundProps) {
       <div className="max-w-[540px] rounded-2xl border border-white/[0.12] bg-[#141311]/70 backdrop-blur-md p-8 sm:p-11 text-center">
         <p className="eyebrow justify-center text-[#8a867e]">ERROR 404</p>
         <h1 className="mt-4 font-display text-[40px] sm:text-[52px] font-bold tracking-[-0.03em] leading-[1.04]">
-          Signal lost in the network.
+          Signal lost in the grid.
         </h1>
         <p className="mt-4 text-[14.5px] leading-[1.6] text-[#a7a298]">
           The page you&apos;re looking for doesn&apos;t exist or has moved. You

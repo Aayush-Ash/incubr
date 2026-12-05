@@ -16,9 +16,9 @@ import {
   type ConsentLevel,
 } from './utils/analytics';
 
-const BrainNeuralStage = lazy(() =>
-  import('./components/BrainNeuralStage').then((m) => ({
-    default: m.BrainNeuralStage,
+const StudioEngineStage = lazy(() =>
+  import('./components/StudioEngineStage').then((m) => ({
+    default: m.StudioEngineStage,
   }))
 );
 
@@ -162,7 +162,7 @@ export function App() {
       <Suspense fallback={null}>
         {route === '/' ? (
           <main id="main-content">
-            <BrainNeuralStage onApply={() => openApplyModal('Not sure yet')} />
+            <StudioEngineStage onApply={() => openApplyModal('Not sure yet')} />
             <WhatWeDo />
             <HowWeWork />
             <Sprints onSelectSprint={(sprint) => openApplyModal(sprint)} />

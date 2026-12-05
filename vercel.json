@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|brain-dots\\.bin|kashy-bust\\.bin|portrait\\.html|favicon\\.svg|apple-touch-icon\\.png|og-image\\.png|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!assets/|studio-engine\\.bin|brain-dots\\.bin|kashy-bust\\.bin|portrait\\.html|favicon\\.svg|apple-touch-icon\\.png|og-image\\.png|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "source": "/brain-dots.bin",
+      "source": "/studio-engine.bin",
       "headers": [
         {
           "key": "Cache-Control",
