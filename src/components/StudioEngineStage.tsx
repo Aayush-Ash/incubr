@@ -343,7 +343,8 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
               float rx = clamp(uDrag.y + uHead.y * 0.28, -1.15, 1.15);
               mat3 globalTurn = rotY(ry) * rotX(rx);
 
-              vec3 turnedEngine = globalTurn * spunPos + offsetVec;
+              float desktopScale = (uDesktopOffset > 0.1) ? 0.86 : 1.0;
+              vec3 turnedEngine = globalTurn * (spunPos * desktopScale) + offsetVec;
               vec3 turnedNorm = normalize(globalTurn * spunNorm);
 
               // Subtle precision hum
@@ -689,7 +690,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
 
           const pxWorld = (2 * baseDist * tan15) / h;
           engineUniforms.uRingRadius.value = RING_RADIUS_PX * pxWorld;
-          engineUniforms.uDesktopOffset.value = w >= 1024 ? 1.15 : 0.0;
+          engineUniforms.uDesktopOffset.value = w >= 1024 ? 1.56 : 0.0;
           engineUniforms.uMobileLift.value = w < 1024 ? 0.92 : 0.0;
 
           const bucket = Math.round(aspect * 10);
@@ -1076,12 +1077,12 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
             transition: isReady ? 'opacity 0.55s ease' : 'none',
           }}
         >
-          <div className="max-w-[590px] min-w-0 rounded-3xl border border-[#11100e]/10 bg-[#efe9dc]/92 backdrop-blur-md p-6 sm:p-9 lg:p-10 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.8)]">
-            <p className="eyebrow text-[#6a645a] mb-4 sm:mb-5">
+          <div className="max-w-[540px] min-w-0 rounded-3xl border border-[#11100e]/10 bg-[#efe9dc] p-6 sm:p-8 lg:p-9 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)]">
+            <p className="eyebrow text-[#6a645a] mb-4">
               DESIGN &amp; EXECUTION STUDIO
             </p>
 
-            <h1 className="font-display font-bold text-[#11100e] tracking-[-0.04em] leading-[1.02] text-[33px] sm:text-[52px] lg:text-[60px]">
+            <h1 className="font-display font-bold text-[#11100e] tracking-[-0.04em] leading-[1.03] text-[33px] sm:text-[48px] lg:text-[54px]">
               We design, build
               <br />
               and grow brands
