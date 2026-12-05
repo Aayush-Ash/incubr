@@ -117,10 +117,17 @@ export function App() {
   useEffect(() => {
     const meta = ROUTE_META[route];
     document.title = meta.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', meta.description);
-    const canonEl = document.querySelector('link[rel="canonical"]');
-    if (canonEl) canonEl.setAttribute('href', meta.canonical);
+    const updates: Array<[string, string, string]> = [
+      ['meta[name="description"]', 'content', meta.description],
+      ['link[rel="canonical"]', 'href', meta.canonical],
+      ['meta[property="og:title"]', 'content', meta.title],
+      ['meta[property="og:description"]', 'content', meta.description],
+      ['meta[property="og:url"]', 'content', meta.canonical],
+      ['meta[name="robots"]', 'content', route === '404' ? 'noindex, nofollow' : 'index, follow'],
+    ];
+    for (const [selector, attr, value] of updates) {
+      document.querySelector(selector)?.setAttribute(attr, value);
+    }
   }, [route]);
 
   const navigate = (path: string, hash?: string) => {

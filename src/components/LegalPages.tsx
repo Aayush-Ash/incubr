@@ -36,7 +36,8 @@ export function PrivacyPage({ onNavigateHome }: LegalPageProps) {
             <p className="mt-2">
               When you submit a sprint application or contact Incubr Build, we
               collect only the details you choose to share—such as your name,
-              work email, company name, website URL, and project goals.
+              role, WhatsApp number, email address, brand name, website or social
+              handle, and project goals.
             </p>
           </section>
 
@@ -56,13 +57,14 @@ export function PrivacyPage({ onNavigateHome }: LegalPageProps) {
               3. Cookies &amp; Analytics
             </h2>
             <p className="mt-2">
-              We store a minimal preference key in your browser&apos;s{' '}
+              We store minimal preference keys in your browser&apos;s{' '}
               <code className="rounded bg-[#11100e]/8 px-1.5 py-0.5 text-[13px]">
                 localStorage
               </code>{' '}
-              to remember your cookie consent choice. Privacy-first Vercel Web
-              Analytics only records aggregated page and interaction metrics
-              when permitted by your consent settings.
+              to remember your cookie consent choice and save your onboarding
+              brief draft in progress. Privacy-first Vercel Web Analytics only
+              records aggregated page and interaction metrics when permitted by
+              your consent settings.
             </p>
           </section>
 

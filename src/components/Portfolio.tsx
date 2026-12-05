@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowUpRight, ArrowRight, X, Check } from 'lucide-react';
 import {
@@ -26,6 +26,19 @@ export function Portfolio({ onSelectSprint }: PortfolioProps) {
   const [activeProject, setActiveProject] = useState<PortfolioProject | null>(
     null
   );
+
+  useEffect(() => {
+    if (!activeProject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveProject(null);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeProject]);
 
   const visibleProjects =
     filter === 'All'
