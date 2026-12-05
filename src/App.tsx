@@ -3,7 +3,6 @@ import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/Navbar';
 import { LogoStrip } from './components/LogoStrip';
 import { WhatWeDo } from './components/WhatWeDo';
-import { Portfolio } from './components/Portfolio';
 import { Testimonials } from './components/Testimonials';
 import { HowWeWork } from './components/HowWeWork';
 import { Sprints } from './components/Sprints';
@@ -175,7 +174,6 @@ export function App() {
             <StudioEngineStage onApply={() => openApplyModal('Not sure yet')} />
             <LogoStrip />
             <WhatWeDo onSelectSprint={(sprint) => openApplyModal(sprint)} />
-            <Portfolio onSelectSprint={(sprint) => openApplyModal(sprint)} />
             <Testimonials onApply={() => openApplyModal('Not sure yet')} />
             <HowWeWork />
             <Sprints onSelectSprint={(sprint) => openApplyModal(sprint)} />

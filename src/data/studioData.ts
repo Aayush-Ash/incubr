@@ -75,7 +75,6 @@ export interface FaqItem {
 
 export const NAV_LINKS = [
   { label: 'What we do', href: '#what-we-do' },
-  { label: 'Work', href: '#work' },
   { label: 'How we work', href: '#how-we-work' },
   { label: 'Sprints', href: '#sprints' },
   { label: 'FAQ', href: '#faq' },
