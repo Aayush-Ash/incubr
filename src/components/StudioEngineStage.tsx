@@ -343,8 +343,8 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
               float rx = clamp(uDrag.y + uHead.y * 0.28, -1.15, 1.15);
               mat3 globalTurn = rotY(ry) * rotX(rx);
 
-              float desktopScale = (uDesktopOffset > 0.1) ? 0.86 : 1.0;
-              vec3 turnedEngine = globalTurn * (spunPos * desktopScale) + offsetVec;
+              float engineScale = (uDesktopOffset > 0.1) ? 0.86 : ((uMobileLift > 0.1) ? 0.66 : 1.0);
+              vec3 turnedEngine = globalTurn * (spunPos * engineScale) + offsetVec;
               vec3 turnedNorm = normalize(globalTurn * spunNorm);
 
               // Subtle precision hum
@@ -691,7 +691,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
           const pxWorld = (2 * baseDist * tan15) / h;
           engineUniforms.uRingRadius.value = RING_RADIUS_PX * pxWorld;
           engineUniforms.uDesktopOffset.value = w >= 1024 ? 1.56 : 0.0;
-          engineUniforms.uMobileLift.value = w < 1024 ? 0.92 : 0.0;
+          engineUniforms.uMobileLift.value = w < 1024 ? 1.82 : 0.0;
 
           const bucket = Math.round(aspect * 10);
           if (bucket !== lastAspectBucket) {
@@ -1020,7 +1020,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
       <section
         ref={heroRef}
         aria-label="Incubr Build Interactive 3D Studio Engine Hero"
-        className={`relative z-10 min-h-[108vh] flex items-end lg:items-center text-[#f6f5f0] pt-24 pb-24 lg:pt-16 lg:pb-20 select-none overflow-x-clip ${
+        className={`relative z-10 min-h-[100svh] lg:min-h-[108vh] flex items-end lg:items-center text-[#f6f5f0] pt-[305px] pb-24 lg:pt-16 lg:pb-20 select-none overflow-x-clip ${
           isDraggingUI ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
@@ -1077,12 +1077,12 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
             transition: isReady ? 'opacity 0.55s ease' : 'none',
           }}
         >
-          <div className="max-w-[540px] min-w-0 rounded-3xl border border-[#11100e]/10 bg-[#efe9dc] p-6 sm:p-8 lg:p-9 text-[#11100e] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)]">
-            <p className="eyebrow text-[#6a645a] mb-4">
+          <div className="max-w-[540px] min-w-0 rounded-3xl border border-white/55 bg-gradient-to-br from-[#faf7f0]/86 via-[#efe9dc]/76 to-[#e6dfd0]/68 backdrop-blur-2xl backdrop-saturate-150 p-5 sm:p-8 lg:p-9 text-[#11100e] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75),inset_0_1px_1px_rgba(255,255,255,0.75)]">
+            <p className="eyebrow text-[#6a645a] mb-3 sm:mb-4">
               DESIGN &amp; EXECUTION STUDIO
             </p>
 
-            <h1 className="font-display font-bold text-[#11100e] tracking-[-0.04em] leading-[1.03] text-[33px] sm:text-[48px] lg:text-[54px]">
+            <h1 className="font-display font-bold text-[#11100e] tracking-[-0.04em] leading-[1.03] text-[30px] sm:text-[48px] lg:text-[54px]">
               We design, build
               <br />
               and grow brands
@@ -1090,13 +1090,13 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
               that <span className="text-[#db4114]">run themselves.</span>
             </h1>
 
-            <p className="mt-5 max-w-[440px] text-[15px] sm:text-[15.5px] leading-[1.6] text-[#4e4a42]">
+            <p className="mt-3.5 sm:mt-5 max-w-[440px] text-[14px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.6] text-[#3f3b34]">
               Incubr Build is a studio for companies that refuse to choose
               between quality and results. We craft digital products to a high
               standard, then wire them to leads, revenue and retention.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={onApply}
