@@ -12,7 +12,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-11100e?style=flat-square&logo=tailwindcss&logoColor=fc4d18)](https://tailwindcss.com/)
 [![Three.js](https://img.shields.io/badge/Three.js-0.170-11100e?style=flat-square&logo=threedotjs&logoColor=fc4d18)](https://threejs.org/)
 
-[Website (`incubr.build`)](https://incubr.build/) · [GitHub (`@Aayush-Ash`)](https://github.com/Aayush-Ash) · [Email (`hello@incubr.com`)](mailto:hello@incubr.com)
+[Website (`incubr.build`)](https://incubr.build/) · [GitHub (`@Aayush-Ash`)](https://github.com/Aayush-Ash) · [Repo (`productincubr/incubr`)](https://github.com/productincubr/incubr) · [Email (`kashyapaayush3331@gmail.com`)](mailto:kashyapaayush3331@gmail.com)
 
 </div>
 
@@ -93,9 +93,26 @@ This is the flagship web application for **incubr `.build`**, engineered around 
 
 ---
 
+## Git & Developer Details
+
+| Field | Details |
+| --- | --- |
+| **Developer** | Aayush Kumar |
+| **GitHub Username** | [`@Aayush-Ash`](https://github.com/Aayush-Ash) |
+| **Git Author Email** | [`kashyapaayush3331@gmail.com`](mailto:kashyapaayush3331@gmail.com) |
+| **Studio Contact** | [`hello@incubr.com`](mailto:hello@incubr.com) |
+| **Personal Repository (`origin`)** | [`github.com/Aayush-Ash/incubr`](https://github.com/Aayush-Ash/incubr) (`main`) |
+| **Organization Repository (`productincubr`)** | [`github.com/productincubr/incubr`](https://github.com/productincubr/incubr) (`portfolio-redesign`) |
+
+---
+
 ## Local Development & Deployment
 
 ```bash
+# Clone the repository
+git clone https://github.com/Aayush-Ash/incubr.git
+cd incubr
+
 # Install dependencies
 npm install
 
@@ -114,5 +131,5 @@ Configured out-of-the-box for **Vercel** via [`vercel.json`](vercel.json) with S
 ---
 
 <div align="center">
-  <sub>Designed & engineered by <strong>Aayush Kumar</strong> · <a href="mailto:hello@incubr.com">hello@incubr.com</a></sub>
+  <sub>Designed & engineered by <strong>Aayush Kumar</strong> (<a href="https://github.com/Aayush-Ash">@Aayush-Ash</a>) · <a href="mailto:kashyapaayush3331@gmail.com">kashyapaayush3331@gmail.com</a> · <a href="mailto:hello@incubr.com">hello@incubr.com</a></sub>
 </div>
