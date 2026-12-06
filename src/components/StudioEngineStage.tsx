@@ -130,7 +130,7 @@ export function StudioEngineStage({ onApply }: StudioEngineStageProps) {
 
     async function streamAndInit() {
       try {
-        const res = await fetch('./studio-engine.bin');
+        const res = await fetch(`${import.meta.env.BASE_URL}studio-engine.bin`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         const headerLen = res.headers.get('Content-Length');

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://incubr.build/sitemap.xml
+Sitemap: https://incubr.com/build/sitemap.xml

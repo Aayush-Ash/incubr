@@ -51,12 +51,25 @@ const NotFound = lazy(() =>
 
 type RouteKey = '/' | '/privacy' | '/terms' | '404';
 
+const BUILD_PREFIX = '/build';
+
 function normalizeRoute(pathname: string): RouteKey {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const stripped = pathname.replace(/^\/build(?=\/|$)/, '') || '/';
+  const clean = stripped.replace(/\/+$/, '') || '/';
   if (clean === '/' || clean === '/index.html') return '/';
   if (clean === '/privacy') return '/privacy';
   if (clean === '/terms') return '/terms';
   return '404';
+}
+
+function resolveBrowserPath(routePath: string): string {
+  const usesBuildPrefix =
+    window.location.pathname === BUILD_PREFIX ||
+    window.location.pathname.startsWith(`${BUILD_PREFIX}/`) ||
+    import.meta.env.BASE_URL.startsWith(`${BUILD_PREFIX}/`);
+
+  if (!usesBuildPrefix) return routePath;
+  return routePath === '/' ? BUILD_PREFIX : `${BUILD_PREFIX}${routePath}`;
 }
 
 const ROUTE_META: Record<
@@ -64,27 +77,27 @@ const ROUTE_META: Record<
   { title: string; description: string; canonical: string }
 > = {
   '/': {
-    title: 'incubr .build — Design & Execution Studio',
+    title: 'incubr.com/build — Design & Execution Studio',
     description:
-      'Incubr Build is a design and execution studio for companies that refuse to choose between quality and results. We design, build, grow, and enable brands that run themselves.',
-    canonical: 'https://incubr.build/',
+      'Incubr Build (incubr.com/build) is a design and execution studio for companies that refuse to choose between quality and results. We design, build, grow, and enable brands that run themselves.',
+    canonical: 'https://incubr.com/build',
   },
   '/privacy': {
-    title: 'Privacy Policy — incubr .build',
+    title: 'Privacy Policy — incubr.com/build',
     description:
-      'Learn how Incubr Build handles sprint applications, essential storage, and privacy-first analytics.',
-    canonical: 'https://incubr.build/privacy',
+      'Learn how Incubr Build (incubr.com/build) handles sprint applications, essential storage, and privacy-first analytics.',
+    canonical: 'https://incubr.com/build/privacy',
   },
   '/terms': {
-    title: 'Terms of Service — incubr .build',
+    title: 'Terms of Service — incubr.com/build',
     description:
-      'Terms of Service for Incubr Build sprint engagements, intellectual property, and website usage.',
-    canonical: 'https://incubr.build/terms',
+      'Terms of Service for Incubr Build (incubr.com/build) sprint engagements, intellectual property, and website usage.',
+    canonical: 'https://incubr.com/build/terms',
   },
   '404': {
-    title: '404 Not Found — incubr .build',
-    description: 'The requested page could not be found on incubr .build.',
-    canonical: 'https://incubr.build/',
+    title: '404 Not Found — incubr.com/build',
+    description: 'The requested page could not be found on incubr.com/build.',
+    canonical: 'https://incubr.com/build',
   },
 };
 
@@ -131,8 +144,9 @@ export function App() {
 
   const navigate = (path: string, hash?: string) => {
     const nextRoute = normalizeRoute(path);
-    const targetUrl = hash ? `${path}${hash}` : path;
-    if (window.location.pathname !== path || hash) {
+    const fullPath = resolveBrowserPath(path);
+    const targetUrl = hash ? `${fullPath}${hash}` : fullPath;
+    if (window.location.pathname !== fullPath || hash) {
       window.history.pushState({}, '', targetUrl);
     }
     setRoute(nextRoute);

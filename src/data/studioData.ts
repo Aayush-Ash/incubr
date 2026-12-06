@@ -86,6 +86,8 @@ export const HERO_METRICS: HeroMetric[] = [
   { label: 'v1 → vN', value: 'each launch keeps evolving' },
 ];
 
+export const BASE_ASSET_URL = import.meta.env.BASE_URL || '/';
+
 export const JOURNEY_STAGES: JourneyStage[] = [
   {
     step: 'STEP 01',
@@ -93,7 +95,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     tagline: 'Make it clear. Make it yours.',
     summary:
       'Interfaces and identities that feel effortless, convert well and stand unmistakably like you.',
-    image: '/images/stage-design.webp',
+    image: `${BASE_ASSET_URL}images/stage-design.webp`,
     imageAlt: 'Layered smoked-glass Swiss grid UI planes with a warm ember edge highlight',
     capabilities: [
       {
@@ -114,7 +116,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     tagline: 'Ship fast. Ship solid.',
     summary:
       'Production-grade sites and apps on the right platform for your stage, with no bloat or re-work.',
-    image: '/images/stage-build.webp',
+    image: `${BASE_ASSET_URL}images/stage-build.webp`,
     imageAlt: 'Precision-milled matte black aluminum blocks interlocking with dark glass and an ember seam',
     capabilities: [
       {
@@ -137,7 +139,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     tagline: 'Put it in front of the right people.',
     summary:
       'Paid and earned attention, pointed at outcomes instead of vanity metrics.',
-    image: '/images/stage-grow.webp',
+    image: `${BASE_ASSET_URL}images/stage-grow.webp`,
     imageAlt: 'Ascending translucent obsidian prism waves with glowing vermilion-orange trajectory lines',
     capabilities: [
       {
@@ -158,7 +160,7 @@ export const JOURNEY_STAGES: JourneyStage[] = [
     tagline: 'Make it run without us.',
     summary:
       'The systems, data and know-how that keep your product compounding after launch.',
-    image: '/images/stage-enable.webp',
+    image: `${BASE_ASSET_URL}images/stage-enable.webp`,
     imageAlt: 'Concentric dark carbon and smoked glass gyroscopic rings orbiting a glowing orange core',
     capabilities: [
       {

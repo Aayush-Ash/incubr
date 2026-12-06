@@ -20,11 +20,11 @@ export function CtaFooter({
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText('hello@incubr.com');
+      await navigator.clipboard.writeText('products@incubr.com');
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.location.href = 'mailto:hello@incubr.com';
+      window.location.href = 'mailto:products@incubr.com';
     }
   };
 
@@ -132,24 +132,15 @@ export function CtaFooter({
 
             <div className="md:col-span-3">
               <p className="font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#7c776e]">
-                WORK WITH US
+                GET IN TOUCH
               </p>
               <ul className="mt-4 space-y-2.5">
-                <li>
-                  <button
-                    type="button"
-                    onClick={onApply}
-                    className="inline-block text-[13px] text-[#c4bfb5] transition-all duration-200 hover:translate-x-0.5 hover:text-white cursor-pointer"
-                  >
-                    Apply
-                  </button>
-                </li>
                 <li className="flex items-center gap-2">
                   <a
-                    href="mailto:hello@incubr.com"
+                    href="mailto:products@incubr.com"
                     className="text-[13px] text-[#c4bfb5] transition-colors duration-200 hover:text-white"
                   >
-                    hello@incubr.com
+                    products@incubr.com
                   </a>
                   <button
                     type="button"
@@ -166,6 +157,46 @@ export function CtaFooter({
                       <Copy aria-hidden="true" className="h-2.5 w-2.5" />
                     )}
                   </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={onApply}
+                    className="inline-block text-[13px] text-[#c4bfb5] transition-all duration-200 hover:translate-x-0.5 hover:text-white cursor-pointer"
+                  >
+                    Book a call
+                  </button>
+                </li>
+                <li className="text-[13px] text-[#9e9a92]">
+                  India &middot; UAE
+                </li>
+              </ul>
+
+              <p className="mt-7 font-mono text-[10.5px] tracking-[0.14em] uppercase text-[#7c776e]">
+                ASSOCIATED SITES
+              </p>
+              <ul className="mt-3 space-y-2">
+                <li>
+                  <a
+                    href="https://incubr.com/build"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate('/');
+                      }
+                    }}
+                    className="inline-block text-[13px] text-[#c4bfb5] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                  >
+                    incubr.com/build
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://incubr.com"
+                    className="inline-block text-[13px] text-[#9e9a92] transition-all duration-200 hover:translate-x-0.5 hover:text-white"
+                  >
+                    incubr.com
+                  </a>
                 </li>
               </ul>
             </div>

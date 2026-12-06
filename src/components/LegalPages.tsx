@@ -76,10 +76,10 @@ export function PrivacyPage({ onNavigateHome }: LegalPageProps) {
               You may request access to, correction of, or deletion of any
               personal information we hold at any time by emailing{' '}
               <a
-                href="mailto:hello@incubr.com"
+                href="mailto:products@incubr.com"
                 className="font-medium text-[#db4114] underline underline-offset-4"
               >
-                hello@incubr.com
+                products@incubr.com
               </a>
               .
             </p>
@@ -159,10 +159,10 @@ export function TermsPage({ onNavigateHome }: LegalPageProps) {
             <p className="mt-2">
               Questions regarding these terms can be sent to{' '}
               <a
-                href="mailto:hello@incubr.com"
+                href="mailto:products@incubr.com"
                 className="font-medium text-[#db4114] underline underline-offset-4"
               >
-                hello@incubr.com
+                products@incubr.com
               </a>
               .
             </p>
